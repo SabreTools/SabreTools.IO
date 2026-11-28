@@ -271,7 +271,9 @@ namespace SabreTools.IO.Extensions
                     // Return the mount point
                     return Path.GetFileName(entry)
                         .Replace("\\x20", " ") // Replace hex-encoded space characters
-                        .Replace("\\020", " "); // Replace octal-encoded space characters
+                        .Replace("\\040", " ") // Replace octal-encoded space characters
+                        .Replace("\\x27", " ") // Replace hex-encoded ' characters
+                        .Replace("\\047", " "); // Replace octal-encoded ' characters
                 }
 
                 // No matches were found
