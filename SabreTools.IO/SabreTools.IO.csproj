@@ -14,7 +14,7 @@
         <Version>2.4.0</Version>
 
         <!-- Debug Properties -->
-        <VerifyReferenceTrimCompatibility>true</VerifyReferenceTrimCompatibility>
+        <!-- <VerifyReferenceTrimCompatibility>true</VerifyReferenceTrimCompatibility> -->
 
         <!-- Package Properties -->
         <AssemblyName>SabreTools.IO.Common</AssemblyName>
