@@ -24,6 +24,7 @@ namespace SabreTools.IO.Extensions
         /// - Arrays of the above are handled sequentially as above
         /// - Inherited fields from parents are deserialized BEFORE fields in the child
         /// </remarks>
+        [Obsolete("This functionality will be removed in the next version")]
         public static T? ReadType<T>(this BinaryReader reader)
             => (T?)reader.ReadType(typeof(T));
 
@@ -38,6 +39,7 @@ namespace SabreTools.IO.Extensions
         /// - Arrays of the above are handled sequentially as above
         /// - Inherited fields from parents are deserialized BEFORE fields in the child
         /// </remarks>
+        [Obsolete("This functionality will be removed in the next version")]
         public static object? ReadType(this BinaryReader reader, Type type)
         {
             // Handle special struct cases

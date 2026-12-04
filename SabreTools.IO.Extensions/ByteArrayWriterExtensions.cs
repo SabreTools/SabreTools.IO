@@ -23,6 +23,7 @@ namespace SabreTools.IO.Extensions
         /// - Arrays of the above are handled sequentially as above
         /// - Inherited fields from parents are serialized BEFORE fields in the child
         /// </remarks>
+        [Obsolete("This functionality will be removed in the next version")]
         public static bool WriteType<T>(this byte[] content, ref int offset, T? value)
             => content.WriteType(ref offset, value, typeof(T));
 
@@ -37,6 +38,7 @@ namespace SabreTools.IO.Extensions
         /// - Arrays of the above are handled sequentially as above
         /// - Inherited fields from parents are serialized BEFORE fields in the child
         /// </remarks>
+        [Obsolete("This functionality will be removed in the next version")]
         public static bool WriteType(this byte[] content, ref int offset, object? value, Type type)
         {
             // Null values cannot be written

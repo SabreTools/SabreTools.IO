@@ -24,6 +24,7 @@ namespace SabreTools.IO.Extensions
         /// - Arrays of the above are handled sequentially as above
         /// - Inherited fields from parents are serialized BEFORE fields in the child
         /// </remarks>
+        [Obsolete("This functionality will be removed in the next version")]
         public static bool WriteType<T>(this BinaryWriter writer, T? value)
             => writer.WriteType(value, typeof(T));
 
@@ -38,6 +39,7 @@ namespace SabreTools.IO.Extensions
         /// - Arrays of the above are handled sequentially as above
         /// - Inherited fields from parents are serialized BEFORE fields in the child
         /// </remarks>
+        [Obsolete("This functionality will be removed in the next version")]
         public static bool WriteType(this BinaryWriter writer, object? value, Type type)
         {
             // Null values cannot be written
