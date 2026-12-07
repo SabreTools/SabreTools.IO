@@ -22,31 +22,41 @@ namespace SabreTools.IO.Extensions.Test
         {
             // Guid
             var stream = new MemoryStream(new byte[16], 0, 16, true, true);
+#pragma warning disable CS0618 // Type or member is obsolete
             bool actual = stream.WriteType(new Guid(_bytes));
+#pragma warning restore CS0618 // Type or member is obsolete
             Assert.True(actual);
             ValidateBytes(_bytes, stream.GetBuffer());
 
             // Half
             stream = new MemoryStream(new byte[2], 0, 2, true, true);
+#pragma warning disable CS0618 // Type or member is obsolete
             actual = stream.WriteType(BitConverter.Int16BitsToHalf(0x0100));
+#pragma warning restore CS0618 // Type or member is obsolete
             Assert.True(actual);
             ValidateBytes([.. _bytes.Take(2)], stream.GetBuffer());
 
             // Int128
             stream = new MemoryStream(new byte[16], 0, 16, true, true);
+#pragma warning disable CS0618 // Type or member is obsolete
             actual = stream.WriteType((Int128)new BigInteger(_bytes));
+#pragma warning restore CS0618 // Type or member is obsolete
             Assert.True(actual);
             ValidateBytes(_bytes, stream.GetBuffer());
 
             // UInt128
             stream = new MemoryStream(new byte[16], 0, 16, true, true);
+#pragma warning disable CS0618 // Type or member is obsolete
             actual = stream.WriteType((UInt128)new BigInteger(_bytes));
+#pragma warning restore CS0618 // Type or member is obsolete
             Assert.True(actual);
             ValidateBytes(_bytes, stream.GetBuffer());
 
             // Enum
             stream = new MemoryStream(new byte[4], 0, 4, true, true);
+#pragma warning disable CS0618 // Type or member is obsolete
             actual = stream.WriteType((TestEnum)0x03020100);
+#pragma warning restore CS0618 // Type or member is obsolete
             Assert.True(actual);
             ValidateBytes([.. _bytes.Take(4)], stream.GetBuffer());
         }
@@ -68,7 +78,9 @@ namespace SabreTools.IO.Extensions.Test
                 FifthValue = "ABC",
             };
             byte[] expected = [.. bytesWithString.Take(12)];
+#pragma warning disable CS0618 // Type or member is obsolete
             bool write = stream.WriteType(obj);
+#pragma warning restore CS0618 // Type or member is obsolete
             Assert.True(write);
             ValidateBytes(expected, stream.GetBuffer());
         }
@@ -92,7 +104,9 @@ namespace SabreTools.IO.Extensions.Test
                 FifthValue = "ABC",
             };
             byte[] expected = [.. bytesWithString.Take(16)];
+#pragma warning disable CS0618 // Type or member is obsolete
             bool write = stream.WriteType(obj);
+#pragma warning restore CS0618 // Type or member is obsolete
             Assert.True(write);
             ValidateBytes(expected, stream.GetBuffer());
         }

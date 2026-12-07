@@ -22,31 +22,41 @@ namespace SabreTools.IO.Extensions.Test
             // Guid
             int offset = 0;
             var expectedGuid = new Guid(_bytes);
+#pragma warning disable CS0618 // Type or member is obsolete
             Guid actualGuid = _bytes.ReadType<Guid>(ref offset);
+#pragma warning restore CS0618 // Type or member is obsolete
             Assert.Equal(expectedGuid, actualGuid);
 
             // Half
             offset = 0;
             Half expectedHalf = BitConverter.Int16BitsToHalf(0x0100);
+#pragma warning disable CS0618 // Type or member is obsolete
             Half actualHalf = _bytes.ReadType<Half>(ref offset);
+#pragma warning restore CS0618 // Type or member is obsolete
             Assert.Equal(expectedHalf, actualHalf);
 
             // Int128
             offset = 0;
             Int128 expectedInt128 = (Int128)new BigInteger(_bytes);
+#pragma warning disable CS0618 // Type or member is obsolete
             Int128 actualInt128 = _bytes.ReadType<Int128>(ref offset);
+#pragma warning restore CS0618 // Type or member is obsolete
             Assert.Equal(expectedInt128, actualInt128);
 
             // UInt128
             offset = 0;
             UInt128 expectedUInt128 = (UInt128)new BigInteger(_bytes);
+#pragma warning disable CS0618 // Type or member is obsolete
             UInt128 actualUInt128 = _bytes.ReadType<UInt128>(ref offset);
+#pragma warning restore CS0618 // Type or member is obsolete
             Assert.Equal(expectedUInt128, actualUInt128);
 
             // Enum
             offset = 0;
             TestEnum expectedTestEnum = (TestEnum)0x03020100;
+#pragma warning disable CS0618 // Type or member is obsolete
             TestEnum actualTestEnum = _bytes.ReadType<TestEnum>(ref offset);
+#pragma warning restore CS0618 // Type or member is obsolete
             Assert.Equal(expectedTestEnum, actualTestEnum);
         }
 
@@ -68,7 +78,9 @@ namespace SabreTools.IO.Extensions.Test
                 FourthValue = 0x0706,
                 FifthValue = "ABC",
             };
+#pragma warning disable CS0618 // Type or member is obsolete
             var read = bytesWithString.ReadType<TestStructExplicit>(ref offset);
+#pragma warning restore CS0618 // Type or member is obsolete
             Assert.Equal(expected.FirstValue, read.FirstValue);
             Assert.Equal(expected.SecondValue, read.SecondValue);
             Assert.Equal(expected.ThirdValue, read.ThirdValue);
@@ -93,7 +105,9 @@ namespace SabreTools.IO.Extensions.Test
                 FourthValue = 0x0B0A,
                 FifthValue = "ABC",
             };
+#pragma warning disable CS0618 // Type or member is obsolete
             var read = bytesWithString.ReadType<TestStructSequential>(ref offset);
+#pragma warning restore CS0618 // Type or member is obsolete
             Assert.Equal(expected.FirstValue, read.FirstValue);
             Assert.Equal(expected.SecondValue, read.SecondValue);
             Assert.Equal(expected.ThirdValue, read.ThirdValue);
@@ -122,7 +136,9 @@ namespace SabreTools.IO.Extensions.Test
                 LPStr = "ABC",
                 LPWStr = "ABC",
             };
+#pragma warning disable CS0618 // Type or member is obsolete
             var read = structBytes.ReadType<TestStructStrings>(ref offset);
+#pragma warning restore CS0618 // Type or member is obsolete
             Assert.Equal(expected.AnsiBStr, read.AnsiBStr);
             Assert.Equal(expected.BStr, read.BStr);
             Assert.Equal(expected.ByValTStr, read.ByValTStr);
@@ -183,7 +199,9 @@ namespace SabreTools.IO.Extensions.Test
                 LPByteArrayLength = 0x0004,
                 LPByteArray = [0x00, 0x01, 0x02, 0x03],
             };
+#pragma warning disable CS0618 // Type or member is obsolete
             var read = structBytes.ReadType<TestStructArrays>(ref offset);
+#pragma warning restore CS0618 // Type or member is obsolete
             Assert.NotNull(read.ByteArray);
             Assert.True(expected.ByteArray.SequenceEqual(read.ByteArray));
             Assert.NotNull(read.IntArray);
@@ -216,7 +234,9 @@ namespace SabreTools.IO.Extensions.Test
                 FieldA = 0x55AA55AA,
                 FieldB = 0xAA55AA55,
             };
+#pragma warning disable CS0618 // Type or member is obsolete
             var read1 = structBytes1.ReadType<TestStructInheritanceChild1>(ref offset1);
+#pragma warning restore CS0618 // Type or member is obsolete
             Assert.NotNull(read1?.Signature);
             Assert.Equal(expected1.Signature, read1.Signature);
             Assert.Equal(expected1.IdentifierType, read1.IdentifierType);
@@ -239,7 +259,9 @@ namespace SabreTools.IO.Extensions.Test
                 FieldA = 0x55AA,
                 FieldB = 0xAA55,
             };
+#pragma warning disable CS0618 // Type or member is obsolete
             var read2 = structBytes2.ReadType<TestStructInheritanceChild2>(ref offset2);
+#pragma warning restore CS0618 // Type or member is obsolete
             Assert.NotNull(read2?.Signature);
             Assert.Equal(expected2.Signature, read2.Signature);
             Assert.Equal(expected2.IdentifierType, read2.IdentifierType);

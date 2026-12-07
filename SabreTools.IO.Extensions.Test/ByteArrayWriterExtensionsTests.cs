@@ -22,35 +22,45 @@ namespace SabreTools.IO.Extensions.Test
             // Guid
             int offset = 0;
             byte[] buffer = new byte[16];
+#pragma warning disable CS0618 // Type or member is obsolete
             bool actual = buffer.WriteType(ref offset, new Guid(_bytes));
+#pragma warning restore CS0618 // Type or member is obsolete
             Assert.True(actual);
             ValidateBytes(_bytes, buffer);
 
             // Half
             offset = 0;
             buffer = new byte[2];
+#pragma warning disable CS0618 // Type or member is obsolete
             actual = buffer.WriteType(ref offset, BitConverter.Int16BitsToHalf(0x0100));
+#pragma warning restore CS0618 // Type or member is obsolete
             Assert.True(actual);
             ValidateBytes([.. _bytes.Take(2)], buffer);
 
             // Int128
             offset = 0;
             buffer = new byte[16];
+#pragma warning disable CS0618 // Type or member is obsolete
             actual = buffer.WriteType(ref offset, (Int128)new BigInteger(_bytes));
+#pragma warning restore CS0618 // Type or member is obsolete
             Assert.True(actual);
             ValidateBytes(_bytes, buffer);
 
             // UInt128
             offset = 0;
             buffer = new byte[16];
+#pragma warning disable CS0618 // Type or member is obsolete
             actual = buffer.WriteType(ref offset, (UInt128)new BigInteger(_bytes));
+#pragma warning restore CS0618 // Type or member is obsolete
             Assert.True(actual);
             ValidateBytes(_bytes, buffer);
 
             // Enum
             offset = 0;
             buffer = new byte[4];
+#pragma warning disable CS0618 // Type or member is obsolete
             actual = buffer.WriteType(ref offset, (TestEnum)0x03020100);
+#pragma warning restore CS0618 // Type or member is obsolete
             Assert.True(actual);
             ValidateBytes([.. _bytes.Take(4)], buffer);
         }
@@ -73,7 +83,9 @@ namespace SabreTools.IO.Extensions.Test
                 FifthValue = "ABC",
             };
             byte[] expected = [.. bytesWithString.Take(12)];
+#pragma warning disable CS0618 // Type or member is obsolete
             bool write = buffer.WriteType(ref offset, obj);
+#pragma warning restore CS0618 // Type or member is obsolete
             Assert.True(write);
             ValidateBytes(expected, buffer);
         }
@@ -98,7 +110,9 @@ namespace SabreTools.IO.Extensions.Test
                 FifthValue = "ABC",
             };
             byte[] expected = [.. bytesWithString.Take(16)];
+#pragma warning disable CS0618 // Type or member is obsolete
             bool write = buffer.WriteType(ref offset, obj);
+#pragma warning restore CS0618 // Type or member is obsolete
             Assert.True(write);
             ValidateBytes(expected, buffer);
         }
