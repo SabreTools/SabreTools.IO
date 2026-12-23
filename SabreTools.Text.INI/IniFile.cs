@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+#if NETCOREAPP || NETSTANDARD2_1_OR_GREATER
+using System.Diagnostics.CodeAnalysis;
+#endif
 using System.IO;
 using System.Text;
 
@@ -228,7 +231,11 @@ namespace SabreTools.Text.INI
 
         bool IDictionary<string, string?>.Remove(string key) => Remove(key);
 
+#if NETCOREAPP || NETSTANDARD2_1_OR_GREATER
+        public bool TryGetValue(string key, [NotNullWhen(true)] out string? value)
+#else
         public bool TryGetValue(string key, out string? value)
+#endif
         {
             value = null;
             return _keyValuePairs?.TryGetValue(key.ToLowerInvariant(), out value) ?? false;
