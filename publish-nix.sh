@@ -8,8 +8,7 @@
 
 # Optional parameters
 INCLUDE_UNPUBLISHED=false
-while getopts "p" OPTION
-do
+while getopts "p" OPTION; do
     case $OPTION in
     p)
         INCLUDE_UNPUBLISHED=true
