@@ -25,7 +25,8 @@ namespace SabreTools.IO.Compression.Test
             input.SeekIfPossible(0x3969);
             decompressor.CopyTo(input, output);
 
-            Assert.Equal(65536, output.Length);
+            // The second block is the last one and has only 5702 bytes
+            Assert.Equal(0x8000 + 5702, output.Length);
         }
 
         [Fact]
@@ -106,6 +107,157 @@ namespace SabreTools.IO.Compression.Test
             {
                 Assert.Equal(data[i], data[0x8000 + i]);
             }
+        }
+
+        [Fact]
+        public void DecompressorSmallBlockTest()
+        {
+            // First block: 32 KiB of data in a stored deflate block
+            byte[] first = new byte[7 + 0x8000];
+            first[0] = 0x43;
+            first[1] = 0x4B;
+            first[2] = 0x01;
+            first[3] = 0x00;
+            first[4] = 0x80;
+            first[5] = 0xFF;
+            first[6] = 0x7F;
+            for (int i = 0; i < 0x8000; i++)
+            {
+                first[7 + i] = (byte)((i % 251) + 1);
+            }
+
+            // Second block: one stored byte
+            byte[] second = [0x43, 0x4B, 0x01, 0x01, 0x00, 0xFE, 0xFF, 0x00];
+
+            // Third block: one match of 258 bytes at a distance of 32768. The second
+            // block has replaced only the first byte of the history
+            byte[] third = [0x43, 0x4B, 0x1B, 0xBD, 0xFF, 0x1F, 0x00];
+
+            var output = new MemoryStream();
+            var decompressor = Decompressor.Create();
+            Assert.True(decompressor.CopyTo(first, output));
+            Assert.True(decompressor.CopyTo(second, output));
+            Assert.True(decompressor.CopyTo(third, output));
+
+            byte[] data = output.ToArray();
+            Assert.Equal(0x8000 + 1 + 258, data.Length);
+            Assert.Equal(0x00, data[0x8000]);
+            Assert.Equal(0x00, data[0x8001]);
+            for (int i = 1; i < 258; i++)
+            {
+                Assert.Equal(data[i], data[0x8001 + i]);
+            }
+        }
+
+        [Fact]
+        public void DecompressorTruncatedBlockTest()
+        {
+            string path = Path.Combine(Environment.CurrentDirectory, "TestData", "test-archive.msz");
+            byte[] inputBytes = File.ReadAllBytes(path);
+
+            // Only the first 4 KiB of the block
+            byte[] truncated = new byte[0x1000];
+            Array.Copy(inputBytes, truncated, truncated.Length);
+
+            var output = new MemoryStream();
+            var decompressor = Decompressor.Create();
+            Assert.True(decompressor.CopyTo(inputBytes, output));
+            Assert.False(decompressor.CopyTo(truncated, output));
+
+            // The data before the end is kept, the rest is filled with zeros
+            byte[] data = output.ToArray();
+            Assert.Equal(2 * 0x8000, data.Length);
+            for (int i = 0; i < 0x1000; i++)
+            {
+                Assert.Equal(data[i], data[0x8000 + i]);
+            }
+
+            Assert.NotEqual(0x00, data[0x7FFF]);
+            Assert.Equal(0x00, data[0xFFFF]);
+        }
+
+        [Fact]
+        public void DecompressorInvalidBlockTest()
+        {
+            // 24 KiB of data in a stored deflate block, followed by an invalid block type
+            byte[] input = new byte[7 + 0x6000 + 1];
+            input[0] = 0x43;
+            input[1] = 0x4B;
+            input[2] = 0x00;
+            input[3] = 0x00;
+            input[4] = 0x60;
+            input[5] = 0xFF;
+            input[6] = 0x9F;
+            for (int i = 0; i < 0x6000; i++)
+            {
+                input[7 + i] = (byte)((i % 251) + 1);
+            }
+
+            input[7 + 0x6000] = 0x07;
+
+            var output = new MemoryStream();
+            Assert.False(Decompressor.Create().CopyTo(input, output));
+
+            // The data before the error is kept, the rest is filled with zeros
+            byte[] expected = new byte[0x8000];
+            Array.Copy(input, 7, expected, 0, 0x6000);
+            Assert.Equal(expected, output.ToArray());
+        }
+
+        [Fact]
+        public void DecompressorTooLargeBlockTest()
+        {
+            // 32 KiB of data in a stored deflate block, followed by another one with one byte
+            byte[] input = new byte[7 + 0x8000 + 6];
+            input[0] = 0x43;
+            input[1] = 0x4B;
+            input[2] = 0x00;
+            input[3] = 0x00;
+            input[4] = 0x80;
+            input[5] = 0xFF;
+            input[6] = 0x7F;
+            for (int i = 0; i < 0x8000; i++)
+            {
+                input[7 + i] = (byte)((i % 251) + 1);
+            }
+
+            input[7 + 0x8000] = 0x01;
+            input[7 + 0x8001] = 0x01;
+            input[7 + 0x8002] = 0x00;
+            input[7 + 0x8003] = 0xFE;
+            input[7 + 0x8004] = 0xFF;
+            input[7 + 0x8005] = 0x01;
+
+            var output = new MemoryStream();
+            Assert.False(Decompressor.Create().CopyTo(input, output));
+
+            byte[] expected = new byte[0x8000];
+            Array.Copy(input, 7, expected, 0, 0x8000);
+            Assert.Equal(expected, output.ToArray());
+        }
+
+        [Fact]
+        public void DecompressorPartialReadTest()
+        {
+            string path = Path.Combine(Environment.CurrentDirectory, "TestData", "test-archive.msz");
+            byte[] inputBytes = File.ReadAllBytes(path);
+
+            var expected = new MemoryStream();
+            Assert.True(Decompressor.Create().CopyTo(inputBytes, expected));
+
+            var output = new MemoryStream();
+            Assert.True(Decompressor.Create().CopyTo(new PartialReadStream(inputBytes), output));
+            Assert.Equal(expected.ToArray(), output.ToArray());
+        }
+
+        /// <summary>
+        /// Stream that returns at most 1000 bytes per read
+        /// </summary>
+        private class PartialReadStream(byte[] buffer) : MemoryStream(buffer)
+        {
+            /// <inheritdoc/>
+            public override int Read(byte[] buffer, int offset, int count)
+                => base.Read(buffer, offset, Math.Min(count, 1000));
         }
     }
 }

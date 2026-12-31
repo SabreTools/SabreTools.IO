@@ -24,3 +24,4 @@ Relies on functionality found in `SabreTools.Hashing`, `SabreTools.IO`, `SabreTo
 | Library Name | Use |
 | --- | --- |
 | [DotNetZip](https://github.com/DinoChiesa/DotNetZip) | DEFLATE implementation; minor edits have been made |
+| [GrindCore](https://github.com/Nanook/GrindCore.net) | zlib for MSZIP |
