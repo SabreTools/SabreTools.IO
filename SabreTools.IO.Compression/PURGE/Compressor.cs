@@ -2,7 +2,6 @@ using System;
 using System.IO;
 using SabreTools.Hashing;
 using SabreTools.IO.Extensions;
-using SabreTools.Numerics.Extensions;
 
 namespace SabreTools.IO.Compression.PURGE
 {

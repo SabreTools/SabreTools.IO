@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using SabreTools.IO.Extensions;
-using SabreTools.Numerics.Extensions;
 
 namespace SabreTools.IO.Compression.RVZPack
 {
