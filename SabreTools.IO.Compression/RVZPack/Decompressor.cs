@@ -1,5 +1,5 @@
 using System;
-using SabreTools.Numerics.Extensions;
+using SabreTools.IO.Extensions;
 
 namespace SabreTools.IO.Compression.RVZPack
 {
