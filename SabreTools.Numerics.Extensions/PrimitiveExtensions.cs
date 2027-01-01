@@ -1,6 +1,6 @@
-namespace SabreTools.Text.Extensions
+namespace SabreTools.Numerics.Extensions
 {
-    public static class NumberHelper
+    public static class PrimitiveExtensions
     {
         /// <summary>
         /// Returns the human-readable file size for an arbitrary, 64-bit file size
@@ -8,7 +8,7 @@ namespace SabreTools.Text.Extensions
         /// </summary>
         /// <link>http://www.somacon.com/p576.php</link>
         /// <remarks>This uses 1024-byte partitions, not 1000-byte</remarks>
-        public static string GetBytesReadable(long input)
+        public static string GetBytesReadable(this long input)
         {
             // Get absolute value
             long absolute_i = input < 0 ? -input : input;

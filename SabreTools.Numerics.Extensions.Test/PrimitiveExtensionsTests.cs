@@ -1,8 +1,8 @@
 using Xunit;
 
-namespace SabreTools.Text.Extensions.Test
+namespace SabreTools.Numerics.Extensions.Test
 {
-    public class NumberHelperTests
+    public class PrimitiveExtensionsTests
     {
         #region GetBytesReadable
 
@@ -24,7 +24,7 @@ namespace SabreTools.Text.Extensions.Test
         [InlineData(-0x4_0000_0000_0000, "-1 PB")]
         public void GetBytesReadableTest(long input, string expected)
         {
-            string actual = NumberHelper.GetBytesReadable(input);
+            string actual = input.GetBytesReadable();
             Assert.Equal(expected, actual);
         }
 
