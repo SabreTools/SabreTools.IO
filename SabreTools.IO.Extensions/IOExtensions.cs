@@ -501,6 +501,26 @@ namespace SabreTools.IO.Extensions
 
         #endregion
 
+        #region Path
+
+        /// <summary>
+        /// Remove all chars that are considered path unsafe
+        /// </summary>
+        public static string RemovePathUnsafeCharacters(this string? input)
+        {
+            if (string.IsNullOrEmpty(input))
+                return string.Empty;
+
+            foreach (char invalid in Path.GetInvalidPathChars())
+            {
+                input = input!.Replace(invalid.ToString(), string.Empty);
+            }
+
+            return input!;
+        }
+
+        #endregion
+
         #region Safe Directory Enumeration
 
         /// <inheritdoc cref="Directory.GetDirectories(string)"/>

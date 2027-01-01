@@ -10,20 +10,6 @@ namespace SabreTools.Text.Extensions.Test
 
         #endregion
 
-        #region RemovePathUnsafeCharacters
-
-        [Theory]
-        [InlineData(null, "")]
-        [InlineData("", "")]
-        [InlineData("\0", "")]
-        public void RemovePathUnsafeCharactersTest(string? input, string expected)
-        {
-            string? actual = TextHelper.RemovePathUnsafeCharacters(input);
-            Assert.Equal(expected, actual);
-        }
-
-        #endregion
-
         #region RemoveUnicodeCharacters
 
         [Theory]

@@ -484,6 +484,20 @@ namespace SabreTools.IO.Extensions.Test
 
         #endregion
 
+        #region RemovePathUnsafeCharacters
+
+        [Theory]
+        [InlineData(null, "")]
+        [InlineData("", "")]
+        [InlineData("\0", "")]
+        public void RemovePathUnsafeCharactersTest(string? input, string expected)
+        {
+            string? actual = input.RemovePathUnsafeCharacters();
+            Assert.Equal(expected, actual);
+        }
+
+        #endregion
+
         #region SafeGetDirectories
 
         [Fact]

@@ -1,5 +1,4 @@
 using System;
-using System.IO;
 using System.Text.RegularExpressions;
 
 namespace SabreTools.Text.Extensions
@@ -24,22 +23,6 @@ namespace SabreTools.Text.Extensions
             input = new Regex(@"(([[(].*[\)\]] )?([^([]+))", RegexOptions.Compiled).Match(input).Groups[1].Value;
             input = input.TrimStart().TrimEnd();
             return input;
-        }
-
-        /// <summary>
-        /// Remove all chars that are considered path unsafe
-        /// </summary>
-        public static string RemovePathUnsafeCharacters(string? input)
-        {
-            if (string.IsNullOrEmpty(input))
-                return string.Empty;
-
-            foreach (char invalid in Path.GetInvalidPathChars())
-            {
-                input = input!.Replace(invalid.ToString(), string.Empty);
-            }
-
-            return input!;
         }
 
         /// <summary>
