@@ -1,9 +1,12 @@
 using System;
 using System.Globalization;
 
-namespace SabreTools.Text.Extensions
+namespace SabreTools.Numerics.Extensions
 {
-    public static class NumberHelper
+    /// <summary>
+    /// Extensions for String
+    /// </summary>
+    public static class StringExtensions
     {
         #region Constants
 
@@ -42,7 +45,7 @@ namespace SabreTools.Text.Extensions
         /// <summary>
         /// Convert a string to a Double
         /// </summary>
-        public static double? ConvertToDouble(string? numeric)
+        public static double? ConvertToDouble(this string? numeric)
         {
             // If we don't have a valid string, we can't do anything
             if (string.IsNullOrEmpty(numeric))
@@ -57,7 +60,7 @@ namespace SabreTools.Text.Extensions
         /// <summary>
         /// Convert a string to an Int64
         /// </summary>
-        public static long? ConvertToInt64(string? numeric)
+        public static long? ConvertToInt64(this string? numeric)
         {
             // If we don't have a valid string, we can't do anything
             if (string.IsNullOrEmpty(numeric))
@@ -74,7 +77,7 @@ namespace SabreTools.Text.Extensions
             else
             {
                 // Get the multiplication modifier and trim characters
-                long multiplier = DetermineMultiplier(numeric);
+                long multiplier = numeric.DetermineMultiplier();
                 numeric = numeric.TrimEnd(['k', 'm', 'g', 't', 'p', 'e', 'z', 'y', 'i', 'b', ' ']);
 
                 // Apply the multiplier and return
@@ -88,7 +91,7 @@ namespace SabreTools.Text.Extensions
         /// <summary>
         /// Determine the multiplier from a numeric string
         /// </summary>
-        public static long DetermineMultiplier(string? numeric)
+        public static long DetermineMultiplier(this string? numeric)
         {
             if (string.IsNullOrEmpty(numeric))
                 return 0;
@@ -135,7 +138,7 @@ namespace SabreTools.Text.Extensions
         /// <summary>
         /// Determine if a string is fully numeric or not
         /// </summary>
-        public static bool IsNumeric(string? value)
+        public static bool IsNumeric(this string? value)
         {
             // If we have no value, it is not numeric
             if (string.IsNullOrEmpty(value))
@@ -171,62 +174,6 @@ namespace SabreTools.Text.Extensions
             }
 
             return true;
-        }
-
-        /// <summary>
-        /// Returns the human-readable file size for an arbitrary, 64-bit file size
-        /// The default format is "0.### XB", e.g. "4.2 KB" or "1.434 GB".
-        /// </summary>
-        /// <link>http://www.somacon.com/p576.php</link>
-        /// <remarks>This uses 1024-byte partitions, not 1000-byte</remarks>
-        public static string GetBytesReadable(long input)
-        {
-            // Get absolute value
-            long absolute_i = input < 0 ? -input : input;
-
-            // Determine the suffix and readable value
-            string suffix;
-            double readable;
-            if (absolute_i >= 0x1000_0000_0000_0000) // Exabyte
-            {
-                suffix = "EB";
-                readable = input >> 50;
-            }
-            else if (absolute_i >= 0x4_0000_0000_0000) // Petabyte
-            {
-                suffix = "PB";
-                readable = input >> 40;
-            }
-            else if (absolute_i >= 0x100_0000_0000) // Terabyte
-            {
-                suffix = "TB";
-                readable = input >> 30;
-            }
-            else if (absolute_i >= 0x4000_0000) // Gigabyte
-            {
-                suffix = "GB";
-                readable = input >> 20;
-            }
-            else if (absolute_i >= 0x10_0000) // Megabyte
-            {
-                suffix = "MB";
-                readable = input >> 10;
-            }
-            else if (absolute_i >= 0x400) // Kilobyte
-            {
-                suffix = "KB";
-                readable = input;
-            }
-            else
-            {
-                return input.ToString("0 B"); // Byte
-            }
-
-            // Divide by 1024 to get fractional value
-            readable /= 1024;
-
-            // Return formatted number with suffix
-            return readable.ToString("0.### ") + suffix;
         }
 
 #if NETFRAMEWORK || NETCOREAPP3_1 || NET5_0 || NET6_0 || NETSTANDARD2_0_OR_GREATER

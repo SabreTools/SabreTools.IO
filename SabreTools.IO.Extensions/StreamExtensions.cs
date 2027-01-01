@@ -1,8 +1,5 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
-using SabreTools.Numerics.Extensions;
-using SabreTools.Text.Extensions;
 
 namespace SabreTools.IO.Extensions
 {
@@ -137,8 +134,12 @@ namespace SabreTools.IO.Extensions
                 return false;
 
             // If the block size is invalid
+#if NET8_0_OR_GREATER
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(blockSize, nameof(blockSize));
+#else
             if (blockSize <= 0)
                 throw new ArgumentOutOfRangeException(nameof(blockSize));
+#endif
 
             try
             {
@@ -203,28 +204,6 @@ namespace SabreTools.IO.Extensions
 
             // Return the read data
             return data;
-        }
-
-        /// <summary>
-        /// Read string data from a Stream
-        /// </summary>
-        /// <param name="charLimit">Number of characters needed to be a valid string, default 5</param>
-        /// <param name="position">Position in the source to read from</param>
-        /// <param name="length">Length of the requested data</param>
-        /// <returns>String list containing the requested data, null on error</returns>
-#if NET5_0_OR_GREATER
-        /// <remarks>This reads both Latin1 and UTF-16 strings from the input data</remarks>
-#else
-        /// <remarks>This reads both ASCII and UTF-16 strings from the input data</remarks>
-#endif
-        public static List<string>? ReadStringsFrom(this Stream? input, int position, int length, int charLimit = 5)
-        {
-            // Read the data as a byte array first
-            byte[]? data = input.ReadFrom(position, length, retainPosition: true);
-            if (data is null)
-                return null;
-
-            return data.ReadStringsFrom(charLimit);
         }
 
         #region SeekIfPossible
@@ -341,8 +320,12 @@ namespace SabreTools.IO.Extensions
                 return false;
 
             // If the block size is invalid
+#if NET8_0_OR_GREATER
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(blockSize, nameof(blockSize));
+#else
             if (blockSize <= 0)
                 throw new ArgumentOutOfRangeException(nameof(blockSize));
+#endif
 
             try
             {
@@ -439,8 +422,12 @@ namespace SabreTools.IO.Extensions
                 return false;
 
             // If the block size is invalid
+#if NET8_0_OR_GREATER
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(blockSize, nameof(blockSize));
+#else
             if (blockSize <= 0)
                 throw new ArgumentOutOfRangeException(nameof(blockSize));
+#endif
 
             try
             {
@@ -523,7 +510,11 @@ namespace SabreTools.IO.Extensions
                 return false;
 
             // If the operation is not defined
+#if NET5_0_OR_GREATER
+            if (!Enum.IsDefined(operation))
+#else
             if (!Enum.IsDefined(typeof(SwapOperation), operation))
+#endif
                 return false;
 
             try

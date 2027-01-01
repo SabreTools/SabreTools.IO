@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using Nanook.GrindCore;
 using Nanook.GrindCore.DeflateZLib;
-using SabreTools.Numerics.Extensions;
+using SabreTools.IO.Extensions;
 
 namespace SabreTools.IO.Compression.MSZIP
 {

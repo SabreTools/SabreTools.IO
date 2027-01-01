@@ -40,6 +40,11 @@
     </ItemGroup>
 
     <ItemGroup>
+        <InternalsVisibleTo Include="SabreTools.Text.Extensions" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\SabreTools.IO.Extensions\SabreTools.IO.Extensions.csproj" />
         <ProjectReference Include="..\SabreTools.Numerics\SabreTools.Numerics.csproj" />
     </ItemGroup>
 

@@ -6,23 +6,17 @@ namespace SabreTools.IO
     /// <summary>
     /// A path that optionally contains a parent root
     /// </summary>
-    public class ParentablePath
+    public class ParentablePath(string currentPath, string? parentPath = null)
     {
         /// <summary>
         /// Current full path represented
         /// </summary>
-        public string CurrentPath { get; }
+        public string CurrentPath { get; } = currentPath.Trim();
 
         /// <summary>
         /// Possible parent path represented (may be null or empty)
         /// </summary>
-        public string? ParentPath { get; }
-
-        public ParentablePath(string currentPath, string? parentPath = null)
-        {
-            CurrentPath = currentPath.Trim();
-            ParentPath = parentPath?.Trim();
-        }
+        public string? ParentPath { get; } = parentPath?.Trim();
 
         /// <summary>
         /// Get the proper filename (with subpath) from the file and parent combination
@@ -39,8 +33,14 @@ namespace SabreTools.IO
             string filename = Path.GetFileName(CurrentPath);
 
             // If we have a true ParentPath, remove it from CurrentPath and return the remainder
-            if (!string.IsNullOrEmpty(ParentPath) && !PathsEqual(CurrentPath, ParentPath))
+            if (!string.IsNullOrEmpty(ParentPath) && !PathsEqual(CurrentPath, ParentPath, caseSensitive: false))
+            {
+#if NETCOREAPP || NETSTANDARD2_1_OR_GREATER
+                filename = CurrentPath[(ParentPath!.Length + 1)..];
+#else
                 filename = CurrentPath.Remove(0, ParentPath!.Length + 1);
+#endif
+            }
 
             // If we're sanitizing the path after, do so
             if (sanitize)
@@ -71,7 +71,7 @@ namespace SabreTools.IO
                 return null;
 
             // If the parent path is empty or the paths are equal
-            if (string.IsNullOrEmpty(ParentPath) || PathsEqual(CurrentPath, ParentPath))
+            if (string.IsNullOrEmpty(ParentPath) || PathsEqual(CurrentPath, ParentPath, caseSensitive: false))
                 return outDir;
 
             // By default, the working parent directory is the parent path
@@ -83,15 +83,29 @@ namespace SabreTools.IO
                 workingParent = Path.GetDirectoryName(ParentPath) ?? string.Empty;
 
             // Handle bizarre Windows-like paths on Linux
+#if NETCOREAPP || NETSTANDARD2_1_OR_GREATER
+            if (workingParent.EndsWith(':') && Path.DirectorySeparatorChar == '/')
+#else
             if (workingParent.EndsWith(":") && Path.DirectorySeparatorChar == '/')
+#endif
                 workingParent += '/';
 
             // Determine the correct subfolder based on the working parent directory
+#if NETCOREAPP || NETSTANDARD2_1_OR_GREATER
+            int extraLength = workingParent.EndsWith(':')
+                || workingParent.EndsWith('\\')
+                || workingParent.EndsWith('/') ? 0 : 1;
+#else
             int extraLength = workingParent.EndsWith(":")
                 || workingParent.EndsWith("\\")
                 || workingParent.EndsWith("/") ? 0 : 1;
+#endif
 
+#if NETCOREAPP || NETSTANDARD2_1_OR_GREATER
+            string strippedPath = CurrentPath[(workingParent.Length + extraLength)..];
+#else
             string strippedPath = CurrentPath.Remove(0, workingParent.Length + extraLength);
+#endif
             string combinedPath = Path.Combine(outDir!, strippedPath);
             return Path.GetDirectoryName(combinedPath);
         }
@@ -99,7 +113,12 @@ namespace SabreTools.IO
         /// <summary>
         /// Determine if two paths are equal or not
         /// </summary>
-        private static bool PathsEqual(string? path1, string? path2, bool caseSenstive = false)
+        /// <param name="path1">First path to check</param>
+        /// <param name="path2">Second path to check</param>
+        /// <param name="caseSensitive">Indicates if a case sensitive match should be made</param>
+        /// <returns>True if the paths match or are both null, false otherwise</returns>
+        /// TODO: Investigate why caseSensitive is never set to `true`. Can that path be removed?
+        private static bool PathsEqual(string? path1, string? path2, bool caseSensitive)
         {
             // Handle null path cases
             if (path1 is null && path2 is null)
@@ -112,14 +131,14 @@ namespace SabreTools.IO
             path2 = NormalizeDirectorySeparators(path2);
 
             // Compare and return
-            return string.Equals(path1, path2, caseSenstive ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase);
+            return string.Equals(path1, path2, caseSensitive ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase);
         }
 
         /// <summary>
-        /// Normalize directory separators for the current system
+        /// Normalize directory separators to forward slashes
         /// </summary>
         /// <param name="input">Input path that may contain separators</param>
-        /// <returns>Normalized path with separators fixed, if possible</returns>
+        /// <returns>Normalized path with separators normalized to forward slashes, if possible</returns>
         private static string? NormalizeDirectorySeparators(string? input)
         {
             // Null inputs are skipped

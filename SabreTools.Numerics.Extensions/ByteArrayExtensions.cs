@@ -4,6 +4,8 @@ namespace SabreTools.Numerics.Extensions
 {
     public static class ByteArrayExtensions
     {
+        #region Miscellaneous
+
         /// <summary>
         /// Indicates if an array contains all ASCII numeric digits
         /// </summary>
@@ -16,6 +18,10 @@ namespace SabreTools.Numerics.Extensions
             // '0' to '9'
             return Array.TrueForAll(arr, b => b >= 0x30 && b <= 0x39);
         }
+
+        #endregion
+
+        #region Mathematics
 
         /// <summary>
         /// Add an integer value to a number represented by a byte array
@@ -182,5 +188,311 @@ namespace SabreTools.Numerics.Extensions
 
             return output;
         }
+
+        #endregion
+
+        #region Numeric From Byte Array
+
+        /// <summary>
+        /// Convert a byte array to an Int24
+        /// </summary>
+        /// <remarks>Reads in big-endian format</remarks>
+        public static Int24 ToInt24BigEndian(this byte[] value)
+            => value.ToInt24BigEndian(0);
+
+        /// <summary>
+        /// Convert a byte array at an offset to an Int24
+        /// </summary>
+        /// <remarks>Reads in big-endian format</remarks>
+        public static Int24 ToInt24BigEndian(this byte[] value, int offset)
+        {
+            return (Int24)value[offset + 2]
+                | ((Int24)value[offset + 1] << 8)
+                | ((Int24)value[offset + 0] << 16);
+        }
+
+        /// <summary>
+        /// Convert a byte array to an Int24
+        /// </summary>
+        /// <remarks>Reads in little-endian format</remarks>
+        public static Int24 ToInt24LittleEndian(this byte[] value)
+            => value.ToInt24LittleEndian(0);
+
+        /// <summary>
+        /// Convert a byte array at an offset to an Int24
+        /// </summary>
+        /// <remarks>Reads in little-endian format</remarks>
+        public static Int24 ToInt24LittleEndian(this byte[] value, int offset)
+        {
+            return (Int24)value[offset + 0]
+                | ((Int24)value[offset + 1] << 8)
+                | ((Int24)value[offset + 2] << 16);
+        }
+
+        /// <summary>
+        /// Convert a byte array to a UInt24
+        /// </summary>
+        /// <remarks>Reads in big-endian format</remarks>
+        public static UInt24 ToUInt24BigEndian(this byte[] value)
+            => value.ToUInt24BigEndian(0);
+
+        /// <summary>
+        /// Convert a byte array at an offset to a UInt24
+        /// </summary>
+        /// <remarks>Reads in big-endian format</remarks>
+        public static UInt24 ToUInt24BigEndian(this byte[] value, int offset)
+        {
+            return (UInt24)value[offset + 2]
+                | ((UInt24)value[offset + 1] << 8)
+                | ((UInt24)value[offset + 0] << 16);
+        }
+
+        /// <summary>
+        /// Convert a byte array to a UInt24
+        /// </summary>
+        /// <remarks>Reads in little-endian format</remarks>
+        public static UInt24 ToUInt24LittleEndian(this byte[] value)
+            => value.ToUInt24LittleEndian(0);
+
+        /// <summary>
+        /// Convert a byte array at an offset to a UInt24
+        /// </summary>
+        /// <remarks>Reads in little-endian format</remarks>
+        public static UInt24 ToUInt24LittleEndian(this byte[] value, int offset)
+        {
+            return (UInt24)value[offset + 0]
+                | ((UInt24)value[offset + 1] << 8)
+                | ((UInt24)value[offset + 2] << 16);
+        }
+
+        /// <summary>
+        /// Convert a byte array to an Int48
+        /// </summary>
+        /// <remarks>Reads in big-endian format</remarks>
+        public static Int48 ToInt48BigEndian(this byte[] value)
+            => value.ToInt48BigEndian(0);
+
+        /// <summary>
+        /// Convert a byte array at an offset to an Int48
+        /// </summary>
+        /// <remarks>Reads in big-endian format</remarks>
+        public static Int48 ToInt48BigEndian(this byte[] value, int offset)
+        {
+            return (Int48)value[offset + 5]
+                | ((Int48)value[offset + 4] << 8)
+                | ((Int48)value[offset + 3] << 16)
+                | ((Int48)value[offset + 2] << 24)
+                | ((Int48)value[offset + 1] << 32)
+                | ((Int48)value[offset + 0] << 40);
+        }
+
+        /// <summary>
+        /// Convert a byte array to an Int48
+        /// </summary>
+        /// <remarks>Reads in little-endian format</remarks>
+        public static Int48 ToInt48LittleEndian(this byte[] value)
+            => value.ToInt48LittleEndian(0);
+
+        /// <summary>
+        /// Convert a byte array at an offset to an Int48
+        /// </summary>
+        /// <remarks>Reads in little-endian format</remarks>
+        public static Int48 ToInt48LittleEndian(this byte[] value, int offset)
+        {
+            return (Int48)value[offset + 0]
+                | ((Int48)value[offset + 1] << 8)
+                | ((Int48)value[offset + 2] << 16)
+                | ((Int48)value[offset + 3] << 24)
+                | ((Int48)value[offset + 4] << 32)
+                | ((Int48)value[offset + 5] << 40);
+        }
+
+        /// <summary>
+        /// Convert a byte array to a UInt48
+        /// </summary>
+        /// <remarks>Reads in big-endian format</remarks>
+        public static UInt48 ToUInt48BigEndian(this byte[] value)
+            => value.ToUInt48BigEndian(0);
+
+        /// <summary>
+        /// Convert a byte array at an offset to a UInt48
+        /// </summary>
+        /// <remarks>Reads in big-endian format</remarks>
+        public static UInt48 ToUInt48BigEndian(this byte[] value, int offset)
+        {
+            return (UInt48)value[offset + 5]
+                | ((UInt48)value[offset + 4] << 8)
+                | ((UInt48)value[offset + 3] << 16)
+                | ((UInt48)value[offset + 2] << 24)
+                | ((UInt48)value[offset + 1] << 32)
+                | ((UInt48)value[offset + 0] << 40);
+        }
+
+        /// <summary>
+        /// Convert a byte array to a UInt48
+        /// </summary>
+        /// <remarks>Reads in little-endian format</remarks>
+        public static UInt48 ToUInt48LittleEndian(this byte[] value)
+            => value.ToUInt48LittleEndian(0);
+
+        /// <summary>
+        /// Convert a byte array at an offset to a UInt48
+        /// </summary>
+        /// <remarks>Reads in little-endian format</remarks>
+        public static UInt48 ToUInt48LittleEndian(this byte[] value, int offset)
+        {
+            return (UInt48)value[offset + 0]
+                | ((UInt48)value[offset + 1] << 8)
+                | ((UInt48)value[offset + 2] << 16)
+                | ((UInt48)value[offset + 3] << 24)
+                | ((UInt48)value[offset + 4] << 32)
+                | ((UInt48)value[offset + 5] << 40);
+        }
+
+        #endregion
+
+        #region Numeric To Byte Array
+
+        /// <summary>
+        /// Convert an Int24 to a byte array
+        /// </summary>
+        /// <remarks>Reads in big-endian format</remarks>
+        public static byte[] GetBytesBigEndian(this Int24 value)
+        {
+            byte[] output =
+            [
+                (byte)((value >> 16) & 0xFF),
+                (byte)((value >> 8) & 0xFF),
+                (byte)(value & 0xFF),
+            ];
+
+            return output;
+        }
+
+        /// <summary>
+        /// Convert an Int24 to a byte array
+        /// </summary>
+        /// <remarks>Reads in little-endian format</remarks>
+        public static byte[] GetBytesLittleEndian(this Int24 value)
+        {
+            byte[] output =
+            [
+                (byte)(value & 0xFF),
+                (byte)((value >> 8) & 0xFF),
+                (byte)((value >> 16) & 0xFF),
+            ];
+
+            return output;
+        }
+
+        /// <summary>
+        /// Convert a UInt24 to a byte array
+        /// </summary>
+        /// <remarks>Reads in big-endian format</remarks>
+        public static byte[] GetBytesBigEndian(this UInt24 value)
+        {
+            byte[] output =
+            [
+                (byte)((value >> 16) & 0xFF),
+                (byte)((value >> 8) & 0xFF),
+                (byte)(value & 0xFF),
+            ];
+
+            return output;
+        }
+
+        /// <summary>
+        /// Convert a UInt24 to a byte array
+        /// </summary>
+        /// <remarks>Reads in little-endian format</remarks>
+        public static byte[] GetBytesLittleEndian(this UInt24 value)
+        {
+            byte[] output =
+            [
+                (byte)(value & 0xFF),
+                (byte)((value >> 8) & 0xFF),
+                (byte)((value >> 16) & 0xFF),
+            ];
+
+            return output;
+        }
+
+        /// <summary>
+        /// Convert an Int48 to a byte array
+        /// </summary>
+        /// <remarks>Reads in big-endian format</remarks>
+        public static byte[] GetBytesBigEndian(this Int48 value)
+        {
+            byte[] output =
+            [
+                (byte)((value >> 40) & 0xFF),
+                (byte)((value >> 32) & 0xFF),
+                (byte)((value >> 24) & 0xFF),
+                (byte)((value >> 16) & 0xFF),
+                (byte)((value >> 8) & 0xFF),
+                (byte)(value & 0xFF),
+            ];
+
+            return output;
+        }
+
+        /// <summary>
+        /// Convert an Int48 to a byte array
+        /// </summary>
+        /// <remarks>Reads in little-endian format</remarks>
+        public static byte[] GetBytesLittleEndian(this Int48 value)
+        {
+            byte[] output =
+            [
+                (byte)(value & 0xFF),
+                (byte)((value >> 8) & 0xFF),
+                (byte)((value >> 16) & 0xFF),
+                (byte)((value >> 24) & 0xFF),
+                (byte)((value >> 32) & 0xFF),
+                (byte)((value >> 40) & 0xFF),
+            ];
+
+            return output;
+        }
+
+        /// <summary>
+        /// Converta UInt48 to a byte array
+        /// </summary>
+        /// <remarks>Reads in big-endian format</remarks>
+        public static byte[] GetBytesBigEndian(this UInt48 value)
+        {
+            byte[] output =
+            [
+                (byte)((value >> 40) & 0xFF),
+                (byte)((value >> 32) & 0xFF),
+                (byte)((value >> 24) & 0xFF),
+                (byte)((value >> 16) & 0xFF),
+                (byte)((value >> 8) & 0xFF),
+                (byte)(value & 0xFF),
+            ];
+
+            return output;
+        }
+
+        /// <summary>
+        /// Convert a UInt48 to a byte array
+        /// </summary>
+        /// <remarks>Reads in little-endian format</remarks>
+        public static byte[] GetBytesLittleEndian(this UInt48 value)
+        {
+            byte[] output =
+            [
+                (byte)(value & 0xFF),
+                (byte)((value >> 8) & 0xFF),
+                (byte)((value >> 16) & 0xFF),
+                (byte)((value >> 24) & 0xFF),
+                (byte)((value >> 32) & 0xFF),
+                (byte)((value >> 40) & 0xFF),
+            ];
+
+            return output;
+        }
+
+        #endregion
     }
 }

@@ -2,9 +2,9 @@ using System;
 using System.Globalization;
 using Xunit;
 
-namespace SabreTools.Text.Extensions.Test
+namespace SabreTools.Numerics.Extensions.Test
 {
-    public class NumberHelperTests
+    public class StringExtensionsTests
     {
         #region ConvertToDouble
 
@@ -14,7 +14,7 @@ namespace SabreTools.Text.Extensions.Test
         [InlineData("INVALID")]
         public void ConvertToDoubleTest_NullExpected(string? numeric)
         {
-            double? actual = NumberHelper.ConvertToDouble(numeric);
+            double? actual = numeric.ConvertToDouble();
             Assert.Null(actual);
         }
 
@@ -26,7 +26,7 @@ namespace SabreTools.Text.Extensions.Test
         [InlineData("-3.14", -3.14f)]
         public void ConvertToDoubleTest_NumericExpected(string? numeric, double expected)
         {
-            double? actual = NumberHelper.ConvertToDouble(numeric);
+            double? actual = numeric.ConvertToDouble();
             Assert.NotNull(actual);
             double variance = Math.Abs(expected - actual.Value);
             Assert.True(variance < 0.1f);
@@ -39,7 +39,7 @@ namespace SabreTools.Text.Extensions.Test
         public void ConvertToDoubleTest_CurrentCultureIgnored(string culture)
         {
             CultureInfo.CurrentCulture = new CultureInfo(culture);
-            double? actual = NumberHelper.ConvertToDouble("59.940000");
+            double? actual = "59.940000".ConvertToDouble();
             Assert.Equal(59.94, actual);
         }
 
@@ -56,7 +56,7 @@ namespace SabreTools.Text.Extensions.Test
         [InlineData("01h")]
         public void ConvertToInt64_NullExpected(string? numeric)
         {
-            long? actual = NumberHelper.ConvertToInt64(numeric);
+            long? actual = numeric.ConvertToInt64();
             Assert.Null(actual);
         }
 
@@ -84,7 +84,7 @@ namespace SabreTools.Text.Extensions.Test
         // [InlineData("1yi", 1_208_925_819_614_629_174_706_176)]
         public void ConvertToInt64_NumericExpected(string? numeric, long expected)
         {
-            long? actual = NumberHelper.ConvertToInt64(numeric);
+            long? actual = numeric.ConvertToInt64();
             Assert.NotNull(actual);
             Assert.Equal(expected, actual);
         }
@@ -108,33 +108,7 @@ namespace SabreTools.Text.Extensions.Test
         [InlineData("1ki", true)]
         public void IsNumericTest(string? value, bool expected)
         {
-            bool actual = NumberHelper.IsNumeric(value);
-            Assert.Equal(expected, actual);
-        }
-
-        #endregion
-
-        #region GetBytesReadable
-
-        [Theory]
-        [InlineData(0, "0 B")]
-        [InlineData(1, "1 B")]
-        [InlineData(-1, "-1 B")]
-        [InlineData(0x400, "1 KB")]
-        [InlineData(-0x400, "-1 KB")]
-        [InlineData(1_234, "1.205 KB")]
-        [InlineData(-1_234, "-1.205 KB")]
-        [InlineData(0x10_0000, "1 MB")]
-        [InlineData(-0x10_0000, "-1 MB")]
-        [InlineData(0x4000_0000, "1 GB")]
-        [InlineData(-0x4000_0000, "-1 GB")]
-        [InlineData(0x100_0000_0000, "1 TB")]
-        [InlineData(-0x100_0000_0000, "-1 TB")]
-        [InlineData(0x4_0000_0000_0000, "1 PB")]
-        [InlineData(-0x4_0000_0000_0000, "-1 PB")]
-        public void GetBytesReadableTest(long input, string expected)
-        {
-            string actual = NumberHelper.GetBytesReadable(input);
+            bool actual = value.IsNumeric();
             Assert.Equal(expected, actual);
         }
 

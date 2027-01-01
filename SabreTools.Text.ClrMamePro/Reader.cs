@@ -144,7 +144,11 @@ namespace SabreTools.Text.ClrMamePro
             // Standalone (special case for DC dats)
             if (CurrentLine.StartsWith("Name:"))
             {
+#if NETCOREAPP || NETSTANDARD2_1_OR_GREATER
+                string temp = CurrentLine["Name:".Length..].Trim();
+#else
                 string temp = CurrentLine.Substring("Name:".Length).Trim();
+#endif
                 CurrentLine = $"Name: {temp}";
             }
 

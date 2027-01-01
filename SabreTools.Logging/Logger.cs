@@ -5,21 +5,13 @@ namespace SabreTools.Logging
     /// <summary>
     /// Per-class logging
     /// </summary>
-    public class Logger
+    public class Logger(object? instance = null)
     {
         /// <summary>
         /// Instance associated with this logger
         /// </summary>
         /// TODO: Derive class name for this object, if possible
-        private readonly object? _instance;
-
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        public Logger(object? instance = null)
-        {
-            _instance = instance;
-        }
+        private readonly object? _instance = instance;
 
         #region Log Event Triggers
 

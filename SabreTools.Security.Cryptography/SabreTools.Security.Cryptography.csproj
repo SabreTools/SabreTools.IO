@@ -16,7 +16,7 @@
         <!-- Debug Properties -->
         <VerifyReferenceTrimCompatibility>true</VerifyReferenceTrimCompatibility>
 
-        <!-- Ignore specific warnings for Blake3, BouncyCastle.Cryptography, and Nanook.GrindCore trim compatibility checks. The libraries are compatible, just not marked as such. -->
+        <!-- Ignore specific warnings for BouncyCastle.Cryptography and Nanook.GrindCore trim compatibility checks. The libraries are compatible, just not marked as such. -->
         <WarningsNotAsErrors Condition="$(TargetFramework.StartsWith(`net10`)) OR $(TargetFramework.StartsWith(`net11`))">IL2125</WarningsNotAsErrors>
 
         <!-- Package Properties -->
@@ -45,7 +45,7 @@
         <PackageReference Include="BouncyCastle.Cryptography" Version="2.7.0" Condition="!$(TargetFramework.StartsWith(`net2`)) AND !$(TargetFramework.StartsWith(`net3`)) AND !$(TargetFramework.StartsWith(`net40`)) AND !$(TargetFramework.StartsWith(`net452`))" />
         <PackageReference Include="BouncyCastle.NetCore" Version="1.9.0" Condition="$(TargetFramework.StartsWith(`net2`)) OR $(TargetFramework.StartsWith(`net3`)) OR $(TargetFramework.StartsWith(`net40`))" />
         <PackageReference Include="BouncyCastle.NetCore" Version="2.2.1" Condition="$(TargetFramework.StartsWith(`net452`))" />
-        <PackageReference Include="SabreTools.Hashing" Version="2.3.0" />
+        <PackageReference Include="SabreTools.Hashing" Version="2.3.1" />
     </ItemGroup>
 
     <ItemGroup>

@@ -18,4 +18,4 @@ This library contains both custom stream implementations and utility classes for
 | --- | --- |
 | `BufferedStreamReader` | Stream reader used for buffered, single-byte reads |
 | `ParentablePath` | Class that represents a path that is rooted by a parent directory |
-| `PathTool` | Utility class for common Path-related functions |
+| `SystemEnvironment` | Utility class for environment-related information |
