@@ -1,6 +1,9 @@
 using System;
 using System.IO;
 using System.Text.RegularExpressions;
+#if !NET7_0_OR_GREATER
+using SabreTools.Numerics.Extensions;
+#endif
 
 namespace SabreTools.Text.Extensions
 {
