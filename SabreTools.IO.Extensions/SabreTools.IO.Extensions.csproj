@@ -41,6 +41,8 @@
 
     <ItemGroup>
         <InternalsVisibleTo Include="SabreTools.IO.Extensions.Test" />
+        <InternalsVisibleTo Include="SabreTools.Numerics.Extensions" />
+        <InternalsVisibleTo Include="SabreTools.Text.Extensions" />
     </ItemGroup>
 
     <ItemGroup>

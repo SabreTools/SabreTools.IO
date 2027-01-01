@@ -1,7 +1,7 @@
 using System;
 using System.Text.RegularExpressions;
 #if !NET7_0_OR_GREATER
-using SabreTools.Numerics.Extensions;
+using SabreTools.IO.Extensions;
 #endif
 
 namespace SabreTools.Text.Extensions

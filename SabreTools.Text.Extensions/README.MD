@@ -2,7 +2,7 @@
 
 This library contains various extensions and helper classes for dealing with strings. This includes special normalization code used by other SabreTools projects.
 
-Relies on functionality found in `SabreTools.IO.Extensions`, `SabreTools.Numerics`, and `SabreTools.Numerics.Extensions`.
+Relies on functionality found in `SabreTools.IO.Extensions`.
 
 | Class | Description |
 | --- | --- |
