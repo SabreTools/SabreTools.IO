@@ -270,10 +270,38 @@ namespace SabreTools.IO.Extensions
 
                     // Return the mount point
                     return Path.GetFileName(entry)
-                        .Replace("\\x20", " ") // Replace hex-encoded space characters
-                        .Replace("\\040", " ") // Replace octal-encoded space characters
-                        .Replace("\\x27", " ") // Replace hex-encoded ' characters
-                        .Replace("\\047", " "); // Replace octal-encoded ' characters
+                        .Replace("\\x20", " ")
+                        .Replace("\\040", " ")
+                        .Replace("\\x21", "!")
+                        .Replace("\\041", "!")
+                        .Replace("\\x22", "\"")
+                        .Replace("\\042", "\"")
+                        .Replace("\\x23", "#")
+                        .Replace("\\043", "#")
+                        .Replace("\\x24", "$")
+                        .Replace("\\044", "$")
+                        .Replace("\\x25", "%")
+                        .Replace("\\045", "%")
+                        .Replace("\\x26", "&")
+                        .Replace("\\046", "&")
+                        .Replace("\\x27", "'")
+                        .Replace("\\047", "'")
+                        .Replace("\\x28", "(")
+                        .Replace("\\050", "(")
+                        .Replace("\\x29", ")")
+                        .Replace("\\051", ")")
+                        .Replace("\\x2A", "*")
+                        .Replace("\\052", "*")
+                        .Replace("\\x2B", "+")
+                        .Replace("\\053", "+")
+                        .Replace("\\x2C", ",")
+                        .Replace("\\054", ",")
+                        .Replace("\\x2D", "-")
+                        .Replace("\\055", "-")
+                        .Replace("\\x2E", ".")
+                        .Replace("\\056", ".")
+                        .Replace("\\x2F", "/")
+                        .Replace("\\057", "/");
                 }
 
                 // No matches were found

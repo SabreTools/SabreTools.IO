@@ -137,8 +137,12 @@ namespace SabreTools.IO.Extensions
                 return false;
 
             // If the block size is invalid
+#if NET8_0_OR_GREATER
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(blockSize, nameof(blockSize));
+#else
             if (blockSize <= 0)
                 throw new ArgumentOutOfRangeException(nameof(blockSize));
+#endif
 
             try
             {
@@ -341,8 +345,12 @@ namespace SabreTools.IO.Extensions
                 return false;
 
             // If the block size is invalid
+#if NET8_0_OR_GREATER
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(blockSize, nameof(blockSize));
+#else
             if (blockSize <= 0)
                 throw new ArgumentOutOfRangeException(nameof(blockSize));
+#endif
 
             try
             {
@@ -439,8 +447,12 @@ namespace SabreTools.IO.Extensions
                 return false;
 
             // If the block size is invalid
+#if NET8_0_OR_GREATER
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(blockSize, nameof(blockSize));
+#else
             if (blockSize <= 0)
                 throw new ArgumentOutOfRangeException(nameof(blockSize));
+#endif
 
             try
             {
@@ -523,7 +535,11 @@ namespace SabreTools.IO.Extensions
                 return false;
 
             // If the operation is not defined
+#if NET5_0_OR_GREATER
+            if (!Enum.IsDefined(operation))
+#else
             if (!Enum.IsDefined(typeof(SwapOperation), operation))
+#endif
                 return false;
 
             try

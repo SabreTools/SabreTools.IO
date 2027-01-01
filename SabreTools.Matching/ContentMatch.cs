@@ -41,10 +41,15 @@ namespace SabreTools.Matching
             // Validate the inputs
             if (needle.Length == 0)
                 throw new InvalidDataException(nameof(needle));
+#if NET8_0_OR_GREATER
+            ArgumentOutOfRangeException.ThrowIfNegative(start, nameof(start));
+            ArgumentOutOfRangeException.ThrowIfLessThan(end, -1, nameof(end));
+#else
             if (start < 0)
                 throw new ArgumentOutOfRangeException(nameof(start));
             if (end < -1)
                 throw new ArgumentOutOfRangeException(nameof(end));
+#endif
 
             Needle = Array.ConvertAll(needle, b => (byte?)b);
             _start = start;
@@ -69,10 +74,15 @@ namespace SabreTools.Matching
             // Validate the inputs
             if (needle.Length == 0)
                 throw new InvalidDataException(nameof(needle));
+#if NET8_0_OR_GREATER
+            ArgumentOutOfRangeException.ThrowIfNegative(start, nameof(start));
+            ArgumentOutOfRangeException.ThrowIfLessThan(end, -1, nameof(end));
+#else
             if (start < 0)
                 throw new ArgumentOutOfRangeException(nameof(start));
             if (end < -1)
                 throw new ArgumentOutOfRangeException(nameof(end));
+#endif
 
             Needle = needle;
             _start = start;

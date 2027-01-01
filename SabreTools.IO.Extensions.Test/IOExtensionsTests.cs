@@ -514,7 +514,7 @@ namespace SabreTools.IO.Extensions.Test
         public void SafeGetDirectories_LinkedDirectory_NotFollowed()
         {
             // Linked directories are only skipped outside of Windows
-            if (SystemEnvironment.IsWindows())
+            if (SystemEnvironment.IsWindows)
                 return;
 
             string root = CreateLinkedDirectoryTree();
@@ -577,7 +577,7 @@ namespace SabreTools.IO.Extensions.Test
         public void SafeGetFiles_LinkedDirectory_NotFollowed()
         {
             // Linked directories are only skipped outside of Windows
-            if (SystemEnvironment.IsWindows())
+            if (SystemEnvironment.IsWindows)
                 return;
 
             string root = CreateLinkedDirectoryTree();
@@ -652,7 +652,7 @@ namespace SabreTools.IO.Extensions.Test
         public void SafeEnumerateDirectories_LinkedDirectory_NotFollowed()
         {
             // Linked directories are only skipped outside of Windows
-            if (SystemEnvironment.IsWindows())
+            if (SystemEnvironment.IsWindows)
                 return;
 
             string root = CreateLinkedDirectoryTree();
@@ -699,7 +699,7 @@ namespace SabreTools.IO.Extensions.Test
         public void SafeEnumerateFiles_LinkedDirectory_NotFollowed()
         {
             // Linked directories are only skipped outside of Windows
-            if (SystemEnvironment.IsWindows())
+            if (SystemEnvironment.IsWindows)
                 return;
 
             string root = CreateLinkedDirectoryTree();
@@ -774,7 +774,7 @@ namespace SabreTools.IO.Extensions.Test
         public void SafeEnumerateFileSystemEntries_LinkedDirectory_NotFollowed()
         {
             // Linked directories are only skipped outside of Windows
-            if (SystemEnvironment.IsWindows())
+            if (SystemEnvironment.IsWindows)
                 return;
 
             string root = CreateLinkedDirectoryTree();

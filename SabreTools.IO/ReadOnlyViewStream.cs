@@ -93,7 +93,11 @@ namespace SabreTools.IO
         /// <summary>
         /// Lock object for reading from the source
         /// </summary>
+#if NET9_0_OR_GREATER
+        private readonly System.Threading.Lock _sourceLock = new();
+#else
         private readonly object _sourceLock = new();
+#endif
 
         #endregion
 
@@ -113,7 +117,7 @@ namespace SabreTools.IO
         public ReadOnlyViewStream(Stream source, long offset)
         {
             if (!source.CanRead)
-                throw new ArgumentException(nameof(source));
+                throw new ArgumentException(null, nameof(source));
             if (offset < 0 || offset > source.Length)
                 throw new ArgumentOutOfRangeException(nameof(offset));
 
@@ -139,7 +143,7 @@ namespace SabreTools.IO
         public ReadOnlyViewStream(Stream source, long offset, long length)
         {
             if (!source.CanRead)
-                throw new ArgumentException(nameof(source));
+                throw new ArgumentException(null, nameof(source));
             if (offset < 0 || offset > source.Length)
                 throw new ArgumentOutOfRangeException(nameof(offset));
             if (length < 0 || offset + length > source.Length)

@@ -5,12 +5,12 @@ namespace SabreTools.IO
     /// <summary>
     /// Buffered stream reader that reads in blocks
     /// </summary>
-    public class BufferedStreamReader
+    public class BufferedStreamReader(Stream source)
     {
         /// <summary>
         /// Source stream for populating the buffer
         /// </summary>
-        private readonly Stream _source;
+        private readonly Stream _source = source;
 
         /// <summary>
         /// Internal buffer to read
@@ -26,14 +26,6 @@ namespace SabreTools.IO
         /// Represents the number of available bytes
         /// </summary>
         private int _available = -1;
-
-        /// <summary>
-        /// Create a new buffered stream
-        /// </summary>
-        public BufferedStreamReader(Stream source)
-        {
-            _source = source;
-        }
 
         /// <summary>
         /// Read the next byte from the buffer, if possible

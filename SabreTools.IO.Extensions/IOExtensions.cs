@@ -18,7 +18,7 @@ namespace SabreTools.IO.Extensions
         /// <summary>
         /// Ensure the output directory is a proper format and can be created
         /// </summary>
-        /// <param name="dir">Directory to check</param>
+        /// <param name="dir">Directory to check, empty or null for the runtime directory</param>
         /// <param name="create">True if the directory should be created, false otherwise (default)</param>
         /// <returns>Full path to the directory</returns>
         public static string EnsureDirectory(this string? dir, bool create = false)
@@ -56,21 +56,29 @@ namespace SabreTools.IO.Extensions
 
                 // If we have a wildcard
                 string pattern = "*";
+#if NETCOREAPP || NETSTANDARD2_1_OR_GREATER
+                if (input.Contains('*') || input.Contains('?'))
+#else
                 if (input.Contains("*") || input.Contains("?"))
+#endif
                 {
                     pattern = Path.GetFileName(input);
+#if NETCOREAPP || NETSTANDARD2_1_OR_GREATER
+                    input = input[..^pattern.Length];
+#else
                     input = input.Substring(0, input.Length - pattern.Length);
+#endif
                 }
 
                 // Get the parent path in case of appending
                 string parentPath = Path.GetFullPath(input);
-                if (Directory.Exists(input))
+                if (!Directory.Exists(input))
+                    continue;
+
+                List<string> directories = input.GetDirectoriesOrdered(pattern);
+                foreach (string dir in directories)
                 {
-                    List<string> directories = input.GetDirectoriesOrdered(pattern);
-                    foreach (string dir in directories)
-                    {
-                        outputs.Add(new ParentablePath(Path.GetFullPath(dir), appendParent ? parentPath : string.Empty));
-                    }
+                    outputs.Add(new ParentablePath(Path.GetFullPath(dir), appendParent ? parentPath : string.Empty));
                 }
             }
 
@@ -96,12 +104,12 @@ namespace SabreTools.IO.Extensions
         private static List<string> GetDirectoriesOrderedHelper(string dir, List<string> infiles, string pattern)
         {
             // Take care of the files in the top directory
-            List<string> toadd = [.. dir.SafeEnumerateDirectories(pattern, SearchOption.TopDirectoryOnly)];
-            toadd.Sort(new NaturalComparer());
-            infiles.AddRange(toadd);
+            List<string> toAdd = [.. dir.SafeEnumerateDirectories(pattern, SearchOption.TopDirectoryOnly)];
+            toAdd.Sort(new NaturalComparer());
+            infiles.AddRange(toAdd);
 
             // Then recurse through and add from the directories
-            foreach (string subDir in toadd)
+            foreach (string subDir in toAdd)
             {
                 infiles = GetDirectoriesOrderedHelper(subDir, infiles, pattern);
             }
@@ -251,10 +259,18 @@ namespace SabreTools.IO.Extensions
 
                 // If we have a wildcard
                 string pattern = "*";
+#if NETCOREAPP || NETSTANDARD2_1_OR_GREATER
+                if (input.Contains('*') || input.Contains('?'))
+#else
                 if (input.Contains("*") || input.Contains("?"))
+#endif
                 {
                     pattern = Path.GetFileName(input);
+#if NETCOREAPP || NETSTANDARD2_1_OR_GREATER
+                    input = input[..^pattern.Length];
+#else
                     input = input.Substring(0, input.Length - pattern.Length);
+#endif
                 }
 
                 // Get the parent path in case of appending
@@ -295,9 +311,9 @@ namespace SabreTools.IO.Extensions
         private static List<string> GetFilesOrderedHelper(string dir, List<string> infiles, string pattern)
         {
             // Take care of the files in the top directory
-            List<string> toadd = [.. dir.SafeEnumerateFiles(pattern, SearchOption.TopDirectoryOnly)];
-            toadd.Sort(new NaturalComparer());
-            infiles.AddRange(toadd);
+            List<string> toAdd = [.. dir.SafeEnumerateFiles(pattern, SearchOption.TopDirectoryOnly)];
+            toAdd.Sort(new NaturalComparer());
+            infiles.AddRange(toAdd);
 
             // Then recurse through and add from the directories
             List<string> subDirs = [.. dir.SafeEnumerateDirectories(pattern, SearchOption.TopDirectoryOnly)];
@@ -435,14 +451,22 @@ namespace SabreTools.IO.Extensions
             {
                 string homeDirectory = PathTool.GetHomeDirectory();
 
+#if NETCOREAPP || NETSTANDARD2_1_OR_GREATER
+                path = path[2..];
+#else
                 path = path.Substring(2);
+#endif
                 path = Path.Combine(homeDirectory, path);
 
                 return File.Exists(path) ? Path.GetFullPath(path) : null;
             }
 
             // Explicit location (absolute or relative path)
+#if NETCOREAPP || NETSTANDARD2_1_OR_GREATER
+            if (path.Contains('/') || path.Contains('\\'))
+#else
             if (path.Contains("/") || path.Contains("\\"))
+#endif
                 return File.Exists(path) ? Path.GetFullPath(path) : null;
 
             // Check the runtime directory if no directory path is provided
@@ -605,7 +629,11 @@ namespace SabreTools.IO.Extensions
         {
             try
             {
+#if NET20 || NET35
                 var enumerable = Directory.GetFileSystemEntries(path, searchPattern);
+#else
+                var enumerable = Directory.GetFileSystemEntries(path, searchPattern, searchOption);
+#endif
                 return enumerable.SafeEnumerate();
             }
             catch
@@ -1017,7 +1045,7 @@ namespace SabreTools.IO.Extensions
                 return false;
 
             // Linked directories on discs are only read as links outside of Windows
-            if (SystemEnvironment.IsWindows())
+            if (SystemEnvironment.IsWindows)
                 return false;
 
             // A directory part of the pattern is matched once from the top directory, but the walk would match it in each directory

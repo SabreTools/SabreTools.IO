@@ -15,46 +15,55 @@ namespace SabreTools.IO
         /// <summary>
         /// Determine if the current system is MacOS
         /// </summary>
-        public static bool IsLinux()
+        public static bool IsLinux
         {
+            get
+            {
 #if NETFRAMEWORK
-            // .NET Framework can never be Linux
-            return false;
+                // .NET Framework can never be Linux
+                return false;
 #elif NETCOREAPP3_1 || NETSTANDARD
-            return RuntimeInformation.IsOSPlatform(OSPlatform.Linux);
+                return RuntimeInformation.IsOSPlatform(OSPlatform.Linux);
 #else
-            return OperatingSystem.IsLinux();
+                return OperatingSystem.IsLinux();
 #endif
+            }
         }
 
         /// <summary>
         /// Determine if the current system is MacOS
         /// </summary>
-        public static bool IsMacOS()
+        public static bool IsMacOS
         {
+            get
+            {
 #if NETFRAMEWORK
-            // .NET Framework can never be MacOS
-            return false;
+                // .NET Framework can never be MacOS
+                return false;
 #elif NETCOREAPP3_1 || NETSTANDARD
-            return RuntimeInformation.IsOSPlatform(OSPlatform.OSX);
+                return RuntimeInformation.IsOSPlatform(OSPlatform.OSX);
 #else
-            return OperatingSystem.IsMacOS();
+                return OperatingSystem.IsMacOS();
 #endif
+            }
         }
 
         /// <summary>
         /// Determine if the current system is Windows
         /// </summary>
-        public static bool IsWindows()
+        public static bool IsWindows
         {
+            get
+            {
 #if NETFRAMEWORK
-            // .NET Framework is always Windows
-            return true;
+                // .NET Framework is always Windows
+                return true;
 #elif NETCOREAPP3_1 || NETSTANDARD
-            return RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
+                return RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
 #else
-            return OperatingSystem.IsWindows();
+                return OperatingSystem.IsWindows();
 #endif
+            }
         }
     }
 }

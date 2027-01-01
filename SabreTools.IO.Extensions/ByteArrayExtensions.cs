@@ -14,11 +14,11 @@ namespace SabreTools.IO.Extensions
         public static bool AlignToBoundary(this byte[]? input, ref int offset, byte alignment)
         {
             // If the array is invalid
-            if (input is null || input.Length == 0)
+            if (input.IsNullOrEmpty())
                 return false;
 
             // If already at the end of the array
-            if (offset >= input.Length)
+            if (offset >= input!.Length)
                 return false;
 
             // Align the stream position
@@ -34,7 +34,11 @@ namespace SabreTools.IO.Extensions
         /// <summary>
         /// Indicates whether the specified array is null or has a length of zero
         /// </summary>
+#if NETCOREAPP || NETSTANDARD2_1_OR_GREATER
+        public static bool IsNullOrEmpty([System.Diagnostics.CodeAnalysis.NotNullWhen(false)] this Array? array)
+#else
         public static bool IsNullOrEmpty(this Array? array)
+#endif
         {
             return array is null || array.Length == 0;
         }

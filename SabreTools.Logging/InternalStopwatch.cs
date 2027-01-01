@@ -7,8 +7,19 @@ namespace SabreTools.Logging
     /// </summary>
     public class InternalStopwatch
     {
+        /// <summary>
+        /// Subject text for displaying start and stop statements
+        /// </summary>
         private string _subject;
+
+        /// <summary>
+        /// Starting invocation datetime
+        /// </summary>
         private DateTime _startTime;
+
+        /// <summary>
+        /// Logger instance for the stopwatch
+        /// </summary>
         private readonly Logger _logger;
 
         /// <summary>
