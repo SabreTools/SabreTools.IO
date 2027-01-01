@@ -25,7 +25,7 @@ namespace SabreTools.IO.Extensions
         {
             // If the output directory is invalid
             if (string.IsNullOrEmpty(dir))
-                dir = PathTool.GetRuntimeDirectory();
+                dir = SystemEnvironment.RuntimeDirectory;
 
             // Get the full path for the output directory
             dir = Path.GetFullPath(dir!.Trim('"'));
@@ -449,7 +449,7 @@ namespace SabreTools.IO.Extensions
             // If the configured path starts with a home character
             if (path!.StartsWith("~/") || path.StartsWith("~\\"))
             {
-                string homeDirectory = PathTool.GetHomeDirectory();
+                string homeDirectory = SystemEnvironment.HomeDirectory;
 
 #if NETCOREAPP || NETSTANDARD2_1_OR_GREATER
                 path = path[2..];
@@ -470,7 +470,7 @@ namespace SabreTools.IO.Extensions
                 return File.Exists(path) ? Path.GetFullPath(path) : null;
 
             // Check the runtime directory if no directory path is provided
-            string runtimeDir = PathTool.GetRuntimeDirectory();
+            string runtimeDir = SystemEnvironment.RuntimeDirectory;
             if (!string.IsNullOrEmpty(runtimeDir))
             {
                 string candidate = Path.Combine(runtimeDir, path);

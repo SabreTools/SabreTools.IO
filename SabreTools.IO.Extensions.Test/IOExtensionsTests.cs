@@ -19,7 +19,7 @@ namespace SabreTools.IO.Extensions.Test
         public void EnsureDirectoryTest(string? dir, string? expected)
         {
             // Handle test setup
-            expected ??= PathTool.GetRuntimeDirectory();
+            expected ??= SystemEnvironment.RuntimeDirectory;
             if (expected is not null)
                 expected = Path.GetFullPath(expected);
 

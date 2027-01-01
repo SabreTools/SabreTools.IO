@@ -1,6 +1,4 @@
-#if NET5_0_OR_GREATER
 using System;
-#endif
 #if NETCOREAPP3_1 || NETSTANDARD
 using System.Runtime.InteropServices;
 #endif
@@ -12,6 +10,8 @@ namespace SabreTools.IO
     /// </summary>
     public static class SystemEnvironment
     {
+        #region Operating System
+
         /// <summary>
         /// Determine if the current system is MacOS
         /// </summary>
@@ -65,5 +65,71 @@ namespace SabreTools.IO
 #endif
             }
         }
+
+        #endregion
+
+        #region Paths
+
+        /// <summary>
+        /// Get the appdata directory
+        /// </summary>
+        public static string AppDataDirectory
+        {
+            get
+            {
+#if NET20 || NET35
+                return Environment.ExpandEnvironmentVariables("%APPDATA%");
+#else
+                return Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+#endif
+            }
+        }
+
+        /// <summary>
+        /// Get the home directory for the current user
+        /// </summary>
+        public static string HomeDirectory
+        {
+            get
+            {
+#if NET20 || NET35
+                return Environment.ExpandEnvironmentVariables("%HOMEDRIVE%%HOMEPATH%");
+#else
+                return Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+#endif
+            }
+        }
+
+        /// <summary>
+        /// Get the local appdata directory for the current user
+        /// </summary>
+        public static string LocalAppDataDirectory
+        {
+            get
+            {
+#if NET20 || NET35
+                return Environment.ExpandEnvironmentVariables("%LOCALAPPDATA%");
+#else
+                return Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+#endif
+            }
+        }
+
+        /// <summary>
+        /// Get the runtime directory
+        /// </summary>
+        public static string RuntimeDirectory
+        {
+            get
+            {
+#if NET20 || NET35 || NET40 || NET452
+                return System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location);
+#else
+                return AppContext.BaseDirectory;
+#endif
+            }
+        }
+
+        #endregion
     }
 }
