@@ -359,5 +359,25 @@ namespace SabreTools.Text.Extensions.Test
         }
 
         #endregion
+
+        #region NormalizeCharacters
+
+        // TODO: Write tests for NormalizeCharacters
+
+        #endregion
+
+        #region RemoveUnicodeCharacters
+
+        [Theory]
+        [InlineData(null, "")]
+        [InlineData("", "")]
+        [InlineData("Ā", "")]
+        public void RemoveUnicodeCharactersTest(string? input, string expected)
+        {
+            string? actual = input.RemoveUnicodeCharacters();
+            Assert.Equal(expected, actual);
+        }
+
+        #endregion
     }
 }
