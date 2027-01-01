@@ -4,6 +4,294 @@ namespace SabreTools.Text.Extensions.Test
 {
     public class StringExtensionsTests
     {
+        #region NormalizeCRC16
+
+        [Theory]
+        [InlineData(null, null)]
+        [InlineData("", "")]
+        [InlineData("-", "")]
+        [InlineData("_", "")]
+        [InlineData("0x", "")]
+        [InlineData("12", "0012")]
+        [InlineData("0x12", "0012")]
+        [InlineData("12ABC", "")]
+        [InlineData("0x12ABC", "")]
+        [InlineData("12AB", "12ab")]
+        [InlineData("0x12AB", "12ab")]
+        [InlineData("aceg", "")]
+        [InlineData("0xaceg", "")]
+        public void NormalizeCRC16Test(string? hash, string? expected)
+        {
+            string? actual = hash.NormalizeCRC16();
+            Assert.Equal(expected, actual);
+        }
+
+        #endregion
+
+        #region NormalizeCRC32
+
+        [Theory]
+        [InlineData(null, null)]
+        [InlineData("", "")]
+        [InlineData("-", "")]
+        [InlineData("_", "")]
+        [InlineData("0x", "")]
+        [InlineData("1234", "00001234")]
+        [InlineData("0x1234", "00001234")]
+        [InlineData("1234ABCDE", "")]
+        [InlineData("0x1234ABCDE", "")]
+        [InlineData("1234ABCD", "1234abcd")]
+        [InlineData("0x1234ABCD", "1234abcd")]
+        [InlineData("abcdefgh", "")]
+        [InlineData("0xabcdefgh", "")]
+        public void NormalizeCRC32Test(string? hash, string? expected)
+        {
+            string? actual = hash.NormalizeCRC32();
+            Assert.Equal(expected, actual);
+        }
+
+        #endregion
+
+        #region NormalizeCRC64
+
+        [Theory]
+        [InlineData(null, null)]
+        [InlineData("", "")]
+        [InlineData("-", "")]
+        [InlineData("_", "")]
+        [InlineData("0x", "")]
+        [InlineData("1234", "0000000000001234")]
+        [InlineData("0x1234", "0000000000001234")]
+        [InlineData("1234ABCD1234ABCDE", "")]
+        [InlineData("0x1234ABCD1234ABCDE", "")]
+        [InlineData("1234ABCD1234ABCD", "1234abcd1234abcd")]
+        [InlineData("0x1234ABCD1234ABCD", "1234abcd1234abcd")]
+        [InlineData("abcdefghabcdefgh", "")]
+        [InlineData("0xabcdefghabcdefgh", "")]
+        public void NormalizeCRC64Test(string? hash, string? expected)
+        {
+            string? actual = hash.NormalizeCRC64();
+            Assert.Equal(expected, actual);
+        }
+
+        #endregion
+
+        #region NormalizeMD2
+
+        [Theory]
+        [InlineData(null, null)]
+        [InlineData("", "")]
+        [InlineData("-", "")]
+        [InlineData("_", "")]
+        [InlineData("0x", "")]
+        [InlineData("1234", "00000000000000000000000000001234")]
+        [InlineData("0x1234", "00000000000000000000000000001234")]
+        [InlineData("1234ABCD1234ABCD1234ABCD1234ABCDE", "")]
+        [InlineData("0x1234ABCD1234ABCD1234ABCD1234ABCDE", "")]
+        [InlineData("1234ABCD1234ABCD1234ABCD1234ABCD", "1234abcd1234abcd1234abcd1234abcd")]
+        [InlineData("0x1234ABCD1234ABCD1234ABCD1234ABCD", "1234abcd1234abcd1234abcd1234abcd")]
+        [InlineData("abcdefghabcdefghabcdefghabcdefgh", "")]
+        [InlineData("0xabcdefghabcdefghabcdefghabcdefgh", "")]
+        public void NormalizeMD2Test(string? hash, string? expected)
+        {
+            string? actual = hash.NormalizeMD2();
+            Assert.Equal(expected, actual);
+        }
+
+        #endregion
+
+        #region NormalizeMD4
+
+        [Theory]
+        [InlineData(null, null)]
+        [InlineData("", "")]
+        [InlineData("-", "")]
+        [InlineData("_", "")]
+        [InlineData("0x", "")]
+        [InlineData("1234", "00000000000000000000000000001234")]
+        [InlineData("0x1234", "00000000000000000000000000001234")]
+        [InlineData("1234ABCD1234ABCD1234ABCD1234ABCDE", "")]
+        [InlineData("0x1234ABCD1234ABCD1234ABCD1234ABCDE", "")]
+        [InlineData("1234ABCD1234ABCD1234ABCD1234ABCD", "1234abcd1234abcd1234abcd1234abcd")]
+        [InlineData("0x1234ABCD1234ABCD1234ABCD1234ABCD", "1234abcd1234abcd1234abcd1234abcd")]
+        [InlineData("abcdefghabcdefghabcdefghabcdefgh", "")]
+        [InlineData("0xabcdefghabcdefghabcdefghabcdefgh", "")]
+        public void NormalizeMD4Test(string? hash, string? expected)
+        {
+            string? actual = hash.NormalizeMD4();
+            Assert.Equal(expected, actual);
+        }
+
+        #endregion
+
+        #region NormalizeMD5
+
+        [Theory]
+        [InlineData(null, null)]
+        [InlineData("", "")]
+        [InlineData("-", "")]
+        [InlineData("_", "")]
+        [InlineData("0x", "")]
+        [InlineData("1234", "00000000000000000000000000001234")]
+        [InlineData("0x1234", "00000000000000000000000000001234")]
+        [InlineData("1234ABCD1234ABCD1234ABCD1234ABCDE", "")]
+        [InlineData("0x1234ABCD1234ABCD1234ABCD1234ABCDE", "")]
+        [InlineData("1234ABCD1234ABCD1234ABCD1234ABCD", "1234abcd1234abcd1234abcd1234abcd")]
+        [InlineData("0x1234ABCD1234ABCD1234ABCD1234ABCD", "1234abcd1234abcd1234abcd1234abcd")]
+        [InlineData("abcdefghabcdefghabcdefghabcdefgh", "")]
+        [InlineData("0xabcdefghabcdefghabcdefghabcdefgh", "")]
+        public void NormalizeMD5Test(string? hash, string? expected)
+        {
+            string? actual = hash.NormalizeMD5();
+            Assert.Equal(expected, actual);
+        }
+
+        #endregion
+
+        #region NormalizeRIPEMD128
+
+        [Theory]
+        [InlineData(null, null)]
+        [InlineData("", "")]
+        [InlineData("-", "")]
+        [InlineData("_", "")]
+        [InlineData("0x", "")]
+        [InlineData("1234", "00000000000000000000000000001234")]
+        [InlineData("0x1234", "00000000000000000000000000001234")]
+        [InlineData("1234ABCD1234ABCD1234ABCD1234ABCDE", "")]
+        [InlineData("0x1234ABCD1234ABCD1234ABCD1234ABCDE", "")]
+        [InlineData("1234ABCD1234ABCD1234ABCD1234ABCD", "1234abcd1234abcd1234abcd1234abcd")]
+        [InlineData("0x1234ABCD1234ABCD1234ABCD1234ABCD", "1234abcd1234abcd1234abcd1234abcd")]
+        [InlineData("abcdefghabcdefghabcdefghabcdefgh", "")]
+        [InlineData("0xabcdefghabcdefghabcdefghabcdefgh", "")]
+        public void NormalizeRIPEMD128Test(string? hash, string? expected)
+        {
+            string? actual = hash.NormalizeRIPEMD128();
+            Assert.Equal(expected, actual);
+        }
+
+        #endregion
+
+        #region NormalizeRIPEMD160
+
+        [Theory]
+        [InlineData(null, null)]
+        [InlineData("", "")]
+        [InlineData("-", "")]
+        [InlineData("_", "")]
+        [InlineData("0x", "")]
+        [InlineData("1234", "0000000000000000000000000000000000001234")]
+        [InlineData("0x1234", "0000000000000000000000000000000000001234")]
+        [InlineData("1234ABCD1234ABCD1234ABCD1234ABCD1234ABCDE", "")]
+        [InlineData("0x1234ABCD1234ABCD1234ABCD1234ABCD1234ABCDE", "")]
+        [InlineData("1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD", "1234abcd1234abcd1234abcd1234abcd1234abcd")]
+        [InlineData("0x1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD", "1234abcd1234abcd1234abcd1234abcd1234abcd")]
+        [InlineData("abcdefghabcdefghabcdefghabcdefghabcdefgh", "")]
+        [InlineData("0xabcdefghabcdefghabcdefghabcdefghabcdefgh", "")]
+        public void NormalizeRIPEMD160Test(string? hash, string? expected)
+        {
+            string? actual = hash.NormalizeRIPEMD160();
+            Assert.Equal(expected, actual);
+        }
+
+        #endregion
+
+        #region NormalizeSHA1
+
+        [Theory]
+        [InlineData(null, null)]
+        [InlineData("", "")]
+        [InlineData("-", "")]
+        [InlineData("_", "")]
+        [InlineData("0x", "")]
+        [InlineData("1234", "0000000000000000000000000000000000001234")]
+        [InlineData("0x1234", "0000000000000000000000000000000000001234")]
+        [InlineData("1234ABCD1234ABCD1234ABCD1234ABCD1234ABCDE", "")]
+        [InlineData("0x1234ABCD1234ABCD1234ABCD1234ABCD1234ABCDE", "")]
+        [InlineData("1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD", "1234abcd1234abcd1234abcd1234abcd1234abcd")]
+        [InlineData("0x1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD", "1234abcd1234abcd1234abcd1234abcd1234abcd")]
+        [InlineData("abcdefghabcdefghabcdefghabcdefghabcdefgh", "")]
+        [InlineData("0xabcdefghabcdefghabcdefghabcdefghabcdefgh", "")]
+        public void NormalizeSHA1Test(string? hash, string? expected)
+        {
+            string? actual = hash.NormalizeSHA1();
+            Assert.Equal(expected, actual);
+        }
+
+        #endregion
+
+        #region NormalizeSHA256
+
+        [Theory]
+        [InlineData(null, null)]
+        [InlineData("", "")]
+        [InlineData("-", "")]
+        [InlineData("_", "")]
+        [InlineData("0x", "")]
+        [InlineData("1234", "0000000000000000000000000000000000000000000000000000000000001234")]
+        [InlineData("0x1234", "0000000000000000000000000000000000000000000000000000000000001234")]
+        [InlineData("1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCDE", "")]
+        [InlineData("0x1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCDE", "")]
+        [InlineData("1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD", "1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd")]
+        [InlineData("0x1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD", "1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd")]
+        [InlineData("abcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefgh", "")]
+        [InlineData("0xabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefgh", "")]
+        public void NormalizeSHA256Test(string? hash, string? expected)
+        {
+            string? actual = hash.NormalizeSHA256();
+            Assert.Equal(expected, actual);
+        }
+
+        #endregion
+
+        #region NormalizeSHA384
+
+        [Theory]
+        [InlineData(null, null)]
+        [InlineData("", "")]
+        [InlineData("-", "")]
+        [InlineData("_", "")]
+        [InlineData("0x", "")]
+        [InlineData("1234", "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001234")]
+        [InlineData("0x1234", "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001234")]
+        [InlineData("1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCDE", "")]
+        [InlineData("0x1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCDE", "")]
+        [InlineData("1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD", "1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd")]
+        [InlineData("0x1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD", "1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd")]
+        [InlineData("abcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefgh", "")]
+        [InlineData("0xabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefgh", "")]
+        public void NormalizeSHA384Test(string? hash, string? expected)
+        {
+            string? actual = hash.NormalizeSHA384();
+            Assert.Equal(expected, actual);
+        }
+
+        #endregion
+
+        #region NormalizeSHA512
+
+        [Theory]
+        [InlineData(null, null)]
+        [InlineData("", "")]
+        [InlineData("-", "")]
+        [InlineData("_", "")]
+        [InlineData("0x", "")]
+        [InlineData("1234", "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001234")]
+        [InlineData("0x1234", "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001234")]
+        [InlineData("1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCDE", "")]
+        [InlineData("0x1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCDE", "")]
+        [InlineData("1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD", "1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd")]
+        [InlineData("0x1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD1234ABCD", "1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd")]
+        [InlineData("abcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefgh", "")]
+        [InlineData("0xabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefgh", "")]
+        public void NormalizeSHA512Test(string? hash, string? expected)
+        {
+            string? actual = hash.NormalizeSHA512();
+            Assert.Equal(expected, actual);
+        }
+
+        #endregion
+
         #region OptionalContains
 
         [Theory]

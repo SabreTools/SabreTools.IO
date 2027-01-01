@@ -1,9 +1,6 @@
 using System;
 using System.IO;
 using System.Text.RegularExpressions;
-#if !NET7_0_OR_GREATER
-using SabreTools.Numerics.Extensions;
-#endif
 
 namespace SabreTools.Text.Extensions
 {
@@ -28,90 +25,6 @@ namespace SabreTools.Text.Extensions
             input = input.TrimStart().TrimEnd();
             return input;
         }
-
-        /// <summary>
-        /// Normalize a CRC-16 string and pad to the correct size
-        /// </summary>
-        /// <remarks>4 characters long</remarks>
-        public static string? NormalizeCRC16(string? hash)
-            => NormalizeHashData(hash, 4);
-
-        /// <summary>
-        /// Normalize a CRC-32 string and pad to the correct size
-        /// </summary>
-        /// <remarks>8 characters long</remarks>
-        public static string? NormalizeCRC32(string? hash)
-            => NormalizeHashData(hash, 8);
-
-        /// <summary>
-        /// Normalize a CRC-64 string and pad to the correct size
-        /// </summary>
-        /// <remarks>16 characters long</remarks>
-        public static string? NormalizeCRC64(string? hash)
-            => NormalizeHashData(hash, 16);
-
-        /// <summary>
-        /// Normalize a MD2 string and pad to the correct size
-        /// </summary>
-        /// <remarks>32 characters long</remarks>
-        public static string? NormalizeMD2(string? hash)
-            => NormalizeHashData(hash, 32);
-
-        /// <summary>
-        /// Normalize a MD4 string and pad to the correct size
-        /// </summary>
-        /// <remarks>32 characters long</remarks>
-        public static string? NormalizeMD4(string? hash)
-            => NormalizeHashData(hash, 32);
-
-        /// <summary>
-        /// Normalize a MD5 string and pad to the correct size
-        /// </summary>
-        /// <remarks>32 characters long</remarks>
-        public static string? NormalizeMD5(string? hash)
-            => NormalizeHashData(hash, 32);
-
-        /// <summary>
-        /// Normalize a RIPEMD128 string and pad to the correct size
-        /// </summary>
-        /// <remarks>32 characters long</remarks>
-        public static string? NormalizeRIPEMD128(string? hash)
-            => NormalizeHashData(hash, 32);
-
-        /// <summary>
-        /// Normalize a RIPEMD160 string and pad to the correct size
-        /// </summary>
-        /// <remarks>40 characters long</remarks>
-        public static string? NormalizeRIPEMD160(string? hash)
-            => NormalizeHashData(hash, 40);
-
-        /// <summary>
-        /// Normalize a SHA-1 string and pad to the correct size
-        /// </summary>
-        /// <remarks>40 characters long</remarks>
-        public static string? NormalizeSHA1(string? hash)
-            => NormalizeHashData(hash, 40);
-
-        /// <summary>
-        /// Normalize a SHA-256 string and pad to the correct size
-        /// </summary>
-        /// <remarks>64 characters long</remarks>
-        public static string? NormalizeSHA256(string? hash)
-            => NormalizeHashData(hash, 64);
-
-        /// <summary>
-        /// Normalize a SHA-384 string and pad to the correct size
-        /// </summary>
-        /// <remarks>96 characters long</remarks>
-        public static string? NormalizeSHA384(string? hash)
-            => NormalizeHashData(hash, 96);
-
-        /// <summary>
-        /// Normalize a SHA-512 string and pad to the correct size
-        /// </summary>
-        /// <remarks>128 characters long</remarks>
-        public static string? NormalizeSHA512(string? hash)
-            => NormalizeHashData(hash, 128);
 
         /// <summary>
         /// Remove all chars that are considered path unsafe
@@ -199,53 +112,6 @@ namespace SabreTools.Text.Extensions
             }
 
             return input;
-        }
-
-        /// <summary>
-        /// Normalize a hash string and pad to the correct size
-        /// </summary>
-        public static string? NormalizeHashData(string? hash, int expectedLength)
-        {
-            // If we have a known blank hash, return blank
-            if (hash is null)
-                return null;
-            else if (hash == string.Empty || hash == "-" || hash == "_")
-                return string.Empty;
-
-            // Check to see if it's a "hex" hash
-            hash = hash!.Trim().Replace("0x", string.Empty);
-
-            // If we have a blank hash now, return blank
-            if (string.IsNullOrEmpty(hash))
-                return string.Empty;
-
-            // If the hash shorter than the required length, pad it
-            if (hash.Length < expectedLength)
-                hash = hash.PadLeft(expectedLength, '0');
-
-            // If the hash is longer than the required length, it's invalid
-            else if (hash.Length > expectedLength)
-                return string.Empty;
-
-            // Now normalize the hash
-            hash = hash.ToLowerInvariant();
-
-            // Otherwise, make sure that every character is a proper match
-            for (int i = 0; i < hash.Length; i++)
-            {
-                char c = hash[i];
-#if NET7_0_OR_GREATER
-                if (!char.IsAsciiHexDigit(c))
-#else
-                if (!c.IsAsciiHexDigit())
-#endif
-                {
-                    hash = string.Empty;
-                    break;
-                }
-            }
-
-            return hash;
         }
 
         /// <summary>
