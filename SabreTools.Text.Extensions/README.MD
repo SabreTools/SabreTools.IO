@@ -2,8 +2,6 @@
 
 This library contains various extensions and helper classes for dealing with strings. This includes special normalization code used by other SabreTools projects.
 
-Relies on functionality found in `SabreTools.IO.Extensions`.
-
 | Class | Description |
 | --- | --- |
 | `StringBuilderExtensions` | Formatting overloads for `StringBuilder` to allow for type-specific handling. |

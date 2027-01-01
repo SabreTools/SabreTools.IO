@@ -19,4 +19,3 @@ Relies on functionality found in `SabreTools.Collections.Extensions`, `SabreTool
 | `StreamExtensions` | Utility `Stream` extensions commonly used in other SabreTools projects. |
 | `StreamReaderExtensions` | Extensions to `Stream` allowing for endian-specific reads, peeking functionality, and try-read functionality. |
 | `StreamWriterExtensions` | Extensions to `Stream` allowing for endian-specific writes. |
-| `StringExtensions` | Extensions to `String`. |
