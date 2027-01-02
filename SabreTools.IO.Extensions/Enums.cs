@@ -3,7 +3,7 @@ namespace SabreTools.IO.Extensions
     /// <summary>
     /// Determines the swapping operation
     /// </summary>
-    public enum SwapOperation
+    internal enum SwapOperation
     {
         /// <summary>
         /// Reverse endianness of each byte

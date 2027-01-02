@@ -273,7 +273,7 @@ namespace SabreTools.IO.Extensions
         /// Split an input file into files of up to <paramref name="blockSize"/> bytes
         /// </summary>
         /// <param name="input">Input file name</param>
-        /// <param name="baseFilename">Path to the output directory</param>
+        /// <param name="outputDir">Path to the output directory</param>
         /// <param name="blockSize">Maximum number of bytes to split on</param>
         /// <returns>True if the file could be split, false otherwise</returns>
         public static bool SplitToChunks(this string input, string? outputDir, int blockSize)
@@ -456,13 +456,85 @@ namespace SabreTools.IO.Extensions
         #region Swap
 
         /// <summary>
+        /// Bitswap an input file
+        /// </summary>
+        /// <param name="input">Input file name</param>
+        /// <param name="output">Output file name</param>
+        /// <returns>True if the file was transformed properly, false otherwise</returns>
+        public static bool Bitswap(this string input, string output)
+            => input.Swap(output, SwapOperation.Bitswap);
+
+        /// <summary>
+        /// Bitswap an input stream
+        /// </summary>
+        /// <param name="input">Input stream</param>
+        /// <param name="output">Output stream</param>
+        /// <returns>True if the file was transformed properly, false otherwise</returns>
+        public static bool Bitswap(this Stream input, Stream output)
+            => input.Swap(output, SwapOperation.Bitswap);
+
+        /// <summary>
+        /// Byteswap an input file
+        /// </summary>
+        /// <param name="input">Input file name</param>
+        /// <param name="output">Output file name</param>
+        /// <returns>True if the file was transformed properly, false otherwise</returns>
+        public static bool Byteswap(this string input, string output)
+            => input.Swap(output, SwapOperation.Byteswap);
+
+        /// <summary>
+        /// Byteswap an input stream
+        /// </summary>
+        /// <param name="input">Input stream</param>
+        /// <param name="output">Output stream</param>
+        /// <returns>True if the file was transformed properly, false otherwise</returns>
+        public static bool Byteswap(this Stream input, Stream output)
+            => input.Swap(output, SwapOperation.Byteswap);
+
+        /// <summary>
+        /// Wordswap an input file
+        /// </summary>
+        /// <param name="input">Input file name</param>
+        /// <param name="output">Output file name</param>
+        /// <returns>True if the file was transformed properly, false otherwise</returns>
+        public static bool Wordswap(this string input, string output)
+            => input.Swap(output, SwapOperation.Wordswap);
+
+        /// <summary>
+        /// Wordswap an input stream
+        /// </summary>
+        /// <param name="input">Input stream</param>
+        /// <param name="output">Output stream</param>
+        /// <returns>True if the file was transformed properly, false otherwise</returns>
+        public static bool Wordswap(this Stream input, Stream output)
+            => input.Swap(output, SwapOperation.Wordswap);
+
+        /// <summary>
+        /// Word-Byteswap an input file
+        /// </summary>
+        /// <param name="input">Input file name</param>
+        /// <param name="output">Output file name</param>
+        /// <returns>True if the file was transformed properly, false otherwise</returns>
+        public static bool WordByteswap(this string input, string output)
+            => input.Swap(output, SwapOperation.WordByteswap);
+
+        /// <summary>
+        /// Word-Byteswap an input stream
+        /// </summary>
+        /// <param name="input">Input stream</param>
+        /// <param name="output">Output stream</param>
+        /// <returns>True if the file was transformed properly, false otherwise</returns>
+        public static bool WordByteswap(this Stream input, Stream output)
+            => input.Swap(output, SwapOperation.WordByteswap);
+
+        /// <summary>
         /// Transform an input file using the given rule
         /// </summary>
         /// <param name="input">Input file name</param>
         /// <param name="output">Output file name</param>
         /// <param name="operation">Transform operation to carry out</param>
         /// <returns>True if the file was transformed properly, false otherwise</returns>
-        public static bool Swap(this string input, string output, SwapOperation operation)
+        private static bool Swap(this string input, string output, SwapOperation operation)
         {
             // If the file does not exist
             if (!File.Exists(input))
@@ -497,9 +569,9 @@ namespace SabreTools.IO.Extensions
         /// <param name="operation">Transform operation to carry out</param>
         /// <returns>True if the file was transformed properly, false otherwise</returns>
         /// <exception cref="ArgumentOutOfRangeException">
-        /// Thrown if <paramref name="type"/> is not a recognized value.
+        /// Thrown if <paramref name="operation"/> is not a recognized value.
         /// </exception>
-        public static bool Swap(this Stream input, Stream output, SwapOperation operation)
+        private static bool Swap(this Stream input, Stream output, SwapOperation operation)
         {
             // If the input is unreadable
             if (!input.CanRead)
@@ -507,14 +579,6 @@ namespace SabreTools.IO.Extensions
 
             // If the output is unwritable
             if (!output.CanWrite)
-                return false;
-
-            // If the operation is not defined
-#if NET5_0_OR_GREATER
-            if (!Enum.IsDefined(operation))
-#else
-            if (!Enum.IsDefined(typeof(SwapOperation), operation))
-#endif
                 return false;
 
             try
