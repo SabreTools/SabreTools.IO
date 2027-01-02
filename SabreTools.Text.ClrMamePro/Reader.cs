@@ -10,12 +10,31 @@ namespace SabreTools.Text.ClrMamePro
     {
         #region Constants
 
-        public const string HeaderPatternCMP = @"(^.*?) \($";
-        public const string InternalPatternCMP = @"(^\S*?) (\(.+\))$";
-        public const string InternalPatternAttributesCMP = @"[^\s""]+|""[^""]*""";
-        //public const string InternalPatternAttributesCMP = @"([^\s]*""[^""]+""[^\s]*)|[^""]?\w+[^""]?";
-        public const string ItemPatternCMP = @"^\s*(\S*?) (.*)";
-        public const string EndPatternCMP = @"^\s*\)\s*$";
+        /// <summary>
+        /// Regex matching a header
+        /// </summary>
+        public static readonly Regex HeaderPatternCMP = new(@"(^.*?) \($", RegexOptions.Compiled);
+
+        /// <summary>
+        /// Regex matching an internal line
+        /// </summary>
+        public static readonly Regex InternalPatternCMP = new(@"(^\S*?) (\(.+\))$", RegexOptions.Compiled);
+
+        /// <summary>
+        /// Regex matching an attribute
+        /// </summary>
+        public static readonly Regex InternalPatternAttributesCMP = new(@"[^\s""]+|""[^""]*""", RegexOptions.Compiled);
+        //public static readonly Regex InternalPatternAttributesCMP = new(@"([^\s]*""[^""]+""[^\s]*)|[^""]?\w+[^""]?", RegexOptions.Compiled);
+
+        /// <summary>
+        /// Regex matching an item
+        /// </summary>
+        public static readonly Regex ItemPatternCMP = new(@"^\s*(\S*?) (.*)", RegexOptions.Compiled);
+
+        /// <summary>
+        /// Regex matching an ending
+        /// </summary>
+        public static readonly Regex EndPatternCMP = new(@"^\s*\)\s*$", RegexOptions.Compiled);
 
         #endregion
 
@@ -162,9 +181,9 @@ namespace SabreTools.Text.ClrMamePro
             }
 
             // Top-level
-            else if (Regex.IsMatch(CurrentLine, HeaderPatternCMP))
+            else if (HeaderPatternCMP.IsMatch(CurrentLine))
             {
-                GroupCollection gc = Regex.Match(CurrentLine, HeaderPatternCMP).Groups;
+                GroupCollection gc = HeaderPatternCMP.Match(CurrentLine).Groups;
                 string normalizedValue = gc[1].Value.ToLowerInvariant();
 
                 Internal = null;
@@ -175,9 +194,9 @@ namespace SabreTools.Text.ClrMamePro
             }
 
             // Internal
-            else if (Regex.IsMatch(CurrentLine, InternalPatternCMP))
+            else if (InternalPatternCMP.IsMatch(CurrentLine))
             {
-                GroupCollection gc = Regex.Match(CurrentLine, InternalPatternCMP).Groups;
+                GroupCollection gc = InternalPatternCMP.Match(CurrentLine).Groups;
                 string normalizedValue = gc[1].Value.ToLowerInvariant();
                 string[] linegc = SplitLineAsCMP(gc[2].Value);
 
@@ -264,9 +283,9 @@ namespace SabreTools.Text.ClrMamePro
             }
 
             // Standalone
-            else if (Regex.IsMatch(CurrentLine, ItemPatternCMP))
+            else if (ItemPatternCMP.IsMatch(CurrentLine))
             {
-                GroupCollection gc = Regex.Match(CurrentLine, ItemPatternCMP).Groups;
+                GroupCollection gc = ItemPatternCMP.Match(CurrentLine).Groups;
                 string itemval = gc[2].Value.Replace("\"", string.Empty);
 
                 Internal = null;
@@ -276,7 +295,7 @@ namespace SabreTools.Text.ClrMamePro
             }
 
             // End section
-            else if (Regex.IsMatch(CurrentLine, EndPatternCMP))
+            else if (EndPatternCMP.IsMatch(CurrentLine))
             {
                 Internal = null;
                 InternalName = null;
@@ -312,7 +331,7 @@ namespace SabreTools.Text.ClrMamePro
             s = s.Trim();
 
             // Now we get each string, divided up as cleanly as possible
-            var matchList = Regex.Matches(s, InternalPatternAttributesCMP);
+            var matchList = InternalPatternAttributesCMP.Matches(s);
             var matchArr = new Match[matchList.Count];
             matchList.CopyTo(matchArr, 0);
             return Array.ConvertAll(matchArr, m => m.Groups[0].Value);
