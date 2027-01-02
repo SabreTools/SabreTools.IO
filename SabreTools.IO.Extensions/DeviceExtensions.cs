@@ -50,39 +50,31 @@ namespace SabreTools.IO.Extensions
         /// Enumerate Linux floppy block devices under a directory by matching the kernel
         /// convention "fd" followed by one or more digits (fd0, fd1, ...).
         /// </summary>
-        /// <returns>Device paths, or an empty list when the directory is unreadable</returns>
+        /// <returns>Device paths, or an empty array when the directory is unreadable</returns>
         /// <remarks>
         /// This deliberately rejects the "/dev/fd" symlink (no trailing digits) and
         /// format-specific nodes such as "fd0u1440" (embedded non-digit characters),
         /// swhich are not whole-device targets.
         /// </remarks>
-        public static List<string> EnumerateUnixFloppyBlockPaths()
+        public static string[] EnumerateUnixFloppyBlockPaths()
         {
             // If the device root is invalid
             string devRoot = "/dev";
             if (!Directory.Exists(devRoot))
                 return [];
 
-            // Attempt to retrieve all matching devices
+            // Attempt to retrieve all matching, valid devices
             string[] entries = IOExtensions.SafeGetFiles(devRoot, "fd*");
-
-            // Return only valid devices
-            var result = new List<string>();
-            foreach (var path in entries)
-            {
-                if (HasDeviceIndexSuffix(Path.GetFileName(path), "fd"))
-                    result.Add(path);
-            }
-
-            return result;
+            return Array.FindAll(entries,
+                path => HasDeviceIndexSuffix(Path.GetFileName(path), "fd"));
         }
 
         /// <summary>
         /// Enumerate Linux optical block devices under a directory by matching
         /// the kernel convention "sr" followed by one or more digits (sr0, sr1, ...).
         /// </summary>
-        /// <returns>Device paths, or an empty list when the directory is unreadable</returns>
-        public static List<string> EnumerateUnixOpticalBlockPaths()
+        /// <returns>Device paths, or an empty array when the directory is unreadable</returns>
+        public static string[] EnumerateUnixOpticalBlockPaths()
         {
             // If the device root is invalid
             string devRoot = "/dev";
@@ -91,16 +83,8 @@ namespace SabreTools.IO.Extensions
 
             // Attempt to retrieve all matching devices
             string[] entries = IOExtensions.SafeGetFiles(devRoot, "sr*");
-
-            // Return only valid devices
-            var result = new List<string>();
-            foreach (var path in entries)
-            {
-                if (HasDeviceIndexSuffix(Path.GetFileName(path), "sr"))
-                    result.Add(path);
-            }
-
-            return result;
+            return Array.FindAll(entries,
+                path => HasDeviceIndexSuffix(Path.GetFileName(path), "sr"));
         }
 
         /// <summary>
@@ -201,13 +185,8 @@ namespace SabreTools.IO.Extensions
             if (string.IsNullOrEmpty(name))
                 return true;
 
-            foreach (var prefix in _excludedUnixBlockPrefixes)
-            {
-                if (name.StartsWith(prefix, StringComparison.Ordinal))
-                    return true;
-            }
-
-            return false;
+            return Array.Exists(_excludedUnixBlockPrefixes,
+                prefix => name.StartsWith(prefix, StringComparison.Ordinal));
         }
 
 #if NET6_0_OR_GREATER
