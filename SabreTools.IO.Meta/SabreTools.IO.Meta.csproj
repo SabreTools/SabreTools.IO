@@ -24,7 +24,7 @@
         <AssemblyName>SabreTools.IO</AssemblyName>
         <Authors>Matt Nadareski</Authors>
         <Description>Common IO utilities by other SabreTools projects</Description>
-        <Copyright>Copyright (c) Matt Nadareski 2019-2026</Copyright>
+        <Copyright>Copyright (c) Matt Nadareski 2019-2027</Copyright>
         <PackageId>SabreTools.IO</PackageId>
         <PackageProjectUrl>https://github.com/SabreTools/</PackageProjectUrl>
         <PackageReadmeFile>README.md</PackageReadmeFile>

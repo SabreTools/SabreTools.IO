@@ -19,7 +19,7 @@
         <!-- Package Properties -->
         <Authors>Matt Nadareski</Authors>
         <Description>Reader and writer classes for ClrMamePro-derived Metadata files</Description>
-        <Copyright>Copyright (c) Matt Nadareski 2019-2026</Copyright>
+        <Copyright>Copyright (c) Matt Nadareski 2019-2027</Copyright>
         <PackageProjectUrl>https://github.com/SabreTools/</PackageProjectUrl>
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <RepositoryUrl>https://github.com/SabreTools/SabreTools.IO</RepositoryUrl>
