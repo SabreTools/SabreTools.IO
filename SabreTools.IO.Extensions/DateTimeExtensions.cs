@@ -26,8 +26,12 @@ namespace SabreTools.IO.Extensions
         /// <remarks>Adapted from 7-zip Source Code: CPP/Windows/TimeUtils.cpp:DosTimeToFileTime</remarks>
         public static DateTime ConvertFromMsDosTimeFormat(this uint msDosDateTime)
         {
-            return new DateTime((int)(1980 + (msDosDateTime >> 25)), (int)((msDosDateTime >> 21) & 0xF), (int)((msDosDateTime >> 16) & 0x1F),
-                (int)((msDosDateTime >> 11) & 0x1F), (int)((msDosDateTime >> 5) & 0x3F), (int)((msDosDateTime & 0x1F) * 2));
+            return new DateTime(year: (int)(1980 + (msDosDateTime >> 25)),
+                month: (int)((msDosDateTime >> 21) & 0xF),
+                day: (int)((msDosDateTime >> 16) & 0x1F),
+                hour: (int)((msDosDateTime >> 11) & 0x1F),
+                minute: (int)((msDosDateTime >> 5) & 0x3F),
+                second: (int)((msDosDateTime & 0x1F) * 2));
         }
     }
 }
