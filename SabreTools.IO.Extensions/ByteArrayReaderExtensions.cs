@@ -10,7 +10,7 @@ namespace SabreTools.IO.Extensions
     /// </summary>
     public static class ByteArrayReaderExtensions
     {
-        #region Read Numeric
+        #region Read
 
         /// <summary>
         /// Read a UInt8 and increment the pointer to an array
@@ -574,7 +574,7 @@ namespace SabreTools.IO.Extensions
 
         #endregion
 
-        #region Peek Numeric
+        #region Peek
 
         /// <summary>
         /// Peek a UInt8 without incrementing the pointer to an array
@@ -1133,7 +1133,7 @@ namespace SabreTools.IO.Extensions
 
         #endregion
 
-        #region Try Read Numeric
+        #region Try Read
 
         /// <summary>
         /// Read a UInt8 and increment the pointer to an array

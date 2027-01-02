@@ -10,7 +10,7 @@ namespace SabreTools.IO.Extensions
     /// </summary>
     public static class StreamReaderExtensions
     {
-        #region Read Numeric
+        #region Read
 
         /// <summary>
         /// Read a UInt8 from the stream
@@ -560,7 +560,7 @@ namespace SabreTools.IO.Extensions
 
         #endregion
 
-        #region Peek Numeric
+        #region Peek
 
         /// <summary>
         /// Peek a UInt8 from the stream
@@ -1172,7 +1172,7 @@ namespace SabreTools.IO.Extensions
 
         #endregion
 
-        #region Try Read Numeric
+        #region Try Read
 
         /// <summary>
         /// Read a UInt8 from the stream
@@ -2086,7 +2086,7 @@ namespace SabreTools.IO.Extensions
 
         #endregion
 
-        #region Read Helpers
+        #region Helpers
 
         /// <summary>
         /// Read bytes until a 1-byte null terminator is found

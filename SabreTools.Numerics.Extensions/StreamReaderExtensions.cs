@@ -9,7 +9,7 @@ namespace SabreTools.Numerics.Extensions
     /// </summary>
     public static class StreamReaderExtensions
     {
-        #region Exact Read
+        #region Read
 
         /// <summary>
         /// Read a UInt8 from the stream
@@ -280,7 +280,7 @@ namespace SabreTools.Numerics.Extensions
 
         #endregion
 
-        #region Peek Read
+        #region Peek
 
         /// <summary>
         /// Peek a UInt8 from the stream

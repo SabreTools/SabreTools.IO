@@ -9,7 +9,7 @@ namespace SabreTools.Numerics.Extensions
     /// </summary>
     public static class BinaryReaderExtensions
     {
-        #region Exact Read
+        #region Read
 
         /// <inheritdoc cref="BinaryReader.ReadByte"/>
         /// <remarks>Reads in both-endian format</remarks>
@@ -234,7 +234,7 @@ namespace SabreTools.Numerics.Extensions
 
         #endregion
 
-        #region Peek Read
+        #region Peek
 
         /// <summary>
         /// Peek a UInt8 from the base stream

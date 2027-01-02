@@ -10,7 +10,7 @@ namespace SabreTools.IO.Extensions
     /// </summary>
     public static class BinaryReaderExtensions
     {
-        #region Read Numeric
+        #region Read
 
         /// <inheritdoc cref="BinaryReader.ReadInt16"/>
         /// <remarks>Reads in big-endian format</remarks>
@@ -347,7 +347,7 @@ namespace SabreTools.IO.Extensions
 
         #endregion
 
-        #region Peek Numeric
+        #region Peek
 
         /// <summary>
         /// Peek a UInt8 from the base stream
@@ -948,7 +948,7 @@ namespace SabreTools.IO.Extensions
 
         #endregion
 
-        #region Try Read Numeric
+        #region Try Read
 
         /// <summary>
         /// Read a UInt8 from the base stream
@@ -1836,7 +1836,7 @@ namespace SabreTools.IO.Extensions
 
         #endregion
 
-        #region Read Helpers
+        #region Helpers
 
         /// <summary>
         /// Read bytes until a 1-byte null terminator is found

@@ -35,7 +35,7 @@ namespace SabreTools.IO.Extensions.Test
             0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F,
         ];
 
-        #region Read Numeric
+        #region Read
 
         [Fact]
         public void ReadByteTest()
@@ -512,7 +512,7 @@ namespace SabreTools.IO.Extensions.Test
 
         #endregion
 
-        #region Peek Numeric
+        #region Peek
 
         [Fact]
         public void PeekByteTest()
@@ -1017,7 +1017,7 @@ namespace SabreTools.IO.Extensions.Test
 
         #endregion
 
-        #region Try Read Numeric
+        #region Try Read
 
         [Fact]
         public void TryReadByteTest()
