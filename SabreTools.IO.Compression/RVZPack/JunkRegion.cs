@@ -8,11 +8,11 @@ namespace SabreTools.IO.Compression.RVZPack
         /// <summary>
         /// Starting offset of the junk region
         /// </summary>
-        public long StartOffset;
+        public long StartOffset { get; set; }
 
         /// <summary>
         /// Seed used to recreate the junk
         /// </summary>
-        public uint[]? Seed;
+        public uint[]? Seed { get; set; }
     }
 }

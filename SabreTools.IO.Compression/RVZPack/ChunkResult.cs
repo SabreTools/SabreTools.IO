@@ -8,11 +8,11 @@ namespace SabreTools.IO.Compression.RVZPack
         /// <summary>
         /// Packed payload, or null if the chunk contains no junk.
         /// </summary>
-        public byte[]? Packed;
+        public byte[]? Packed { get; set; }
 
         /// <summary>
         /// Number of bytes the decompressor needs to consume from <see cref="Packed"/>.
         /// </summary>
-        public uint RvzPackedSize;
+        public uint RvzPackedSize { get; set; }
     }
 }

@@ -9,27 +9,30 @@ namespace SabreTools.IO.Compression.RVZPack
     /// - Real data: size (4 bytes) + data bytes
     /// - Junk data: size with high bit set (4 bytes) + 68-byte seed -> regenerate using LFG
     /// </summary>
-    public class Decompressor
+    /// <param name="packedData">The packed RVZ data</param>
+    /// <param name="rvzPackedSize">Expected size of packed data (for validation)</param>
+    /// <param name="dataOffset">Offset in the virtual disc (for LFG alignment)</param>
+    public class Decompressor(byte[] packedData, uint rvzPackedSize, long dataOffset)
     {
         /// <summary>
         /// Packed RVZ data to decompress
         /// </summary>
-        private readonly byte[] _packedData;
+        private readonly byte[] _packedData = packedData;
 
         /// <summary>
         /// Expected size of packed data (for validation)
         /// </summary>
-        private readonly uint _rvzPackedSize;
+        private readonly uint _rvzPackedSize = rvzPackedSize;
 
         /// <summary>
         /// Offset in the virtual disc, used by <see cref="_lfg"/>
         /// </summary>
-        private long _dataOffset;
+        private long _dataOffset = dataOffset;
 
         /// <summary>
         /// Lagged Fibonacci generator for junk processing
         /// </summary>
-        private readonly LaggedFibonacciGenerator _lfg;
+        private readonly LaggedFibonacciGenerator _lfg = new();
 
         /// <summary>
         /// Current position into <see cref="_packedData"/>
@@ -45,20 +48,6 @@ namespace SabreTools.IO.Compression.RVZPack
         /// Indicates if the current segment is junk data
         /// </summary>
         private bool _currentIsJunk = false;
-
-        /// <summary>
-        /// Creates a new RVZ pack decompressor.
-        /// </summary>
-        /// <param name="packedData">The packed RVZ data</param>
-        /// <param name="rvzPackedSize">Expected size of packed data (for validation)</param>
-        /// <param name="dataOffset">Offset in the virtual disc (for LFG alignment)</param>
-        public Decompressor(byte[] packedData, uint rvzPackedSize, long dataOffset)
-        {
-            _packedData = packedData;
-            _rvzPackedSize = rvzPackedSize;
-            _dataOffset = dataOffset;
-            _lfg = new LaggedFibonacciGenerator();
-        }
 
         /// <summary>
         /// Decompresses the packed data into the output buffer.

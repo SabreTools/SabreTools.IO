@@ -8,16 +8,16 @@ namespace SabreTools.IO.Compression.RVZPack
         /// <summary>
         /// Indicates if the entry respresents a directory
         /// </summary>
-        public bool IsDirectory;
+        public bool IsDirectory { get; set; }
 
         /// <summary>
         /// Starting data offset for the entry
         /// </summary>
-        public long FileStart;
+        public long FileStart { get; set; }
 
         /// <summary>
         /// Ending data offset for the entry
         /// </summary>
-        public long FileEnd;
+        public long FileEnd { get; set; }
     }
 }
