@@ -9,7 +9,7 @@ namespace SabreTools.IO.Extensions
     /// </summary>
     public static class BinaryWriterExtensions
     {
-        #region Write Numeric
+        #region Write
 
         /// <inheritdoc cref="BinaryWriter.Write(byte[])"/>
         /// <remarks>Writes in big-endian format</remarks>
@@ -439,7 +439,7 @@ namespace SabreTools.IO.Extensions
 
         #endregion
 
-        #region Write Helpers
+        #region Helpers
 
         /// <summary>
         /// Write an array of bytes to the underlying stream

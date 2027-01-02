@@ -9,7 +9,7 @@ namespace SabreTools.IO.Extensions
     /// </summary>
     public static class StreamWriterExtensions
     {
-        #region Write Numeric
+        #region Write
 
         /// <summary>
         /// Write a UInt8
@@ -621,7 +621,7 @@ namespace SabreTools.IO.Extensions
 
         #endregion
 
-        #region Write Helpers
+        #region Helpers
 
         /// <summary>
         /// Write an array of bytes to the stream

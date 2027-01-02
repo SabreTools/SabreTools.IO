@@ -8,7 +8,7 @@ namespace SabreTools.IO.Extensions
     /// </summary>
     public static class ByteArrayWriterExtensions
     {
-        #region Write Numeric
+        #region Write
 
         /// <summary>
         /// Write a UInt8 and increment the pointer to an array
@@ -621,7 +621,7 @@ namespace SabreTools.IO.Extensions
 
         #endregion
 
-        #region Write Helpers
+        #region Helpers
 
         /// <summary>
         /// Write an array of bytes to the byte array
