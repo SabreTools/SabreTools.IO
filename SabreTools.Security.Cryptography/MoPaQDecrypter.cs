@@ -202,7 +202,7 @@ namespace SabreTools.Security.Cryptography
             byte[]? actualHash = HashTool.GetByteArrayHashArray(readBytes, HashType.MD5);
             if (expectedHash is not null && actualHash is not null && !actualHash.EqualsExactly(expectedHash))
             {
-                Console.WriteLine("Table is corrupt!");
+                // Console.WriteLine("Table is corrupt!");
                 return null;
             }
 
@@ -213,7 +213,7 @@ namespace SabreTools.Security.Cryptography
             // If the table is compressed, decompress it
             if (compressedSize != 0 && compressedSize < tableSize)
             {
-                Console.WriteLine("Table is compressed, it will not read properly!");
+                // Console.WriteLine("Table is compressed, it will not read properly!");
                 return null;
 
                 // TODO: Handle decompression

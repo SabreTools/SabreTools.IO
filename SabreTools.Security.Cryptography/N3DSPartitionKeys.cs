@@ -48,7 +48,6 @@ namespace SabreTools.Security.Cryptography
             // Special case for zero-key
             if (fixedCryptoKey)
             {
-                Console.WriteLine("Encryption Method: Zero Key");
                 NormalKey = new byte[16];
                 NormalKey2C = new byte[16];
                 return;
